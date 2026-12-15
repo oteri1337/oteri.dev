@@ -1,10 +1,10 @@
 # Oteri Avwunudiogba · Software Engineer
 
-My technical profile for engineering teams: focus areas, deliberate practice in Rust, a case study, the systems I've run in production, and my background.
+My technical profile for engineering teams. It leads with my projects and their architecture (stack, diagrams and design decisions), followed by focus areas, the systems I've run in production, deliberate practice in Rust, and my background.
 
 Live at **https://oteri1337.github.io/engineering/**
 
-The case study covers [Statements](https://oteri1337.github.io/clarity/statements.html), part of [Clarity](https://github.com/oteri1337/clarity): reading bank statement PDFs in the browser and merging overlapping statements in linear time.
+Projects: [Statements](https://oteri1337.github.io/clarity/statements.html) and [Typing](https://oteri1337.github.io/clarity/typing.html) from [Clarity](https://github.com/oteri1337/clarity), Washer (a payments marketplace in development) and [Fupreblog](https://fupreblog.blogspot.com/).
 
 Hand-written HTML and CSS, no build step. GitHub Actions publishes the repository to GitHub Pages on every push to `main`.
 
