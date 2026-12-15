@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Oteri Avwunudiogba · Software Engineer</title>
+<meta name="description" content="Full-stack software engineer: Rust, React, React Native, Node.js and PHP. Eight years owning client web and mobile apps end to end, now focused on what makes software fast or slow.">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Oteri Avwunudiogba">
+<meta property="og:title" content="Oteri Avwunudiogba · Software Engineer">
+<meta property="og:description" content="Rust · React · React Native · Node.js · PHP. Algorithms, complexity, databases, Linux and production systems.">
+<meta property="og:url" content="https://oteri1337.github.io/engineering/">
+<meta property="og:image" content="https://oteri1337.github.io/engineering/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oteri Avwunudiogba, software engineer: 296 LeetCode problems solved, 192 in Rust.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231a1a18'/><path d='M9 11l5 5-5 5' fill='none' stroke='white' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'/><path d='M17 21.5h6.5' stroke='%23e07a6b' stroke-width='2.8' stroke-linecap='round'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Pacifico&display=swap">
+<style>
+:root {
+  --bg: #f4f4f2;
+  --surface: #ffffff;
+  --ink: #1a1a18;
+  --ink-soft: #55584f;
+  --ghost: #8d8b84;
+  --rule: rgba(26,26,24,.12);
+  --accent: #3d5afe;
+  --warm: #c8553f;
+  --green: #0e9f6e;
+  --code-bg: #1a1a18;
+  --code-ink: #e8e8e4;
+  --sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --mono: 'IBM Plex Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --script: 'Pacifico', cursive;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141416;
+    --surface: #1c1c20;
+    --ink: #e8e8e4;
+    --ink-soft: #a8aba2;
+    --ghost: #6c6f68;
+    --rule: rgba(232,232,228,.1);
+    --accent: #8fa2ff;
+    --warm: #e07a6b;
+    --code-bg: #0e0e10;
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { background: var(--bg); color: var(--ink); font: 400 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.skip { position: absolute; left: -999px; top: 8px; background: var(--surface); padding: 8px 12px; border-radius: 6px; z-index: 10; }
+.skip:focus { left: 8px; }
+
+.layout { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 64px; max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+@media (max-width: 920px) { .layout { grid-template-columns: 1fr; gap: 0; padding: 0 20px; } }
+
+/* ---------- sidebar ---------- */
+.side { position: sticky; top: 0; height: 100dvh; display: flex; flex-direction: column; padding: 56px 0 40px; }
+@media (max-width: 920px) { .side { position: static; height: auto; padding: 40px 0 8px; } }
+.wordmark { font: 400 30px/1.3 var(--script); color: var(--ink); text-decoration: none; }
+.side h1 { font: 600 26px/1.25 var(--sans); letter-spacing: -.02em; margin-top: 18px; }
+.role { font: 400 13px/1.6 var(--mono); color: var(--ink-soft); margin-top: 8px; }
+.tagline { color: var(--ink-soft); margin-top: 16px; font-size: 15px; }
+.toc { list-style: none; margin-top: 36px; display: grid; gap: 2px; }
+.toc a { display: flex; align-items: center; gap: 12px; padding: 5px 0; text-decoration: none; color: var(--ghost); font: 500 12px/1.4 var(--mono); letter-spacing: .1em; text-transform: uppercase; }
+.toc a::before { content: ""; width: 24px; height: 1px; background: currentColor; transition: width .2s ease; }
+.toc a:hover, .toc a.on { color: var(--ink); }
+.toc a.on::before, .toc a:hover::before { width: 48px; }
+@media (max-width: 920px) { .toc { display: none; } }
+.social { margin-top: auto; display: flex; flex-wrap: wrap; gap: 8px; padding-top: 28px; list-style: none; }
+.social a { display: inline-block; font: 500 12px/1 var(--mono); color: var(--ink); text-decoration: none; border: 1px solid var(--rule); padding: 8px 10px; border-radius: 6px; background: var(--surface); }
+.social a:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- content ---------- */
+main { padding: 56px 0 80px; min-width: 0; }
+@media (max-width: 920px) { main { padding-top: 24px; } }
+section { padding: 8px 0 56px; }
+.label { display: flex; align-items: center; gap: 12px; font: 500 12px/1 var(--mono); letter-spacing: .12em; text-transform: uppercase; color: var(--ghost); margin-bottom: 18px; }
+.label::after { content: ""; flex: 1; height: 1px; background: var(--rule); }
+h2 { font: 600 24px/1.3 var(--sans); letter-spacing: -.01em; margin-bottom: 12px; }
+h3 { font: 600 17px/1.35 var(--sans); }
+p + p { margin-top: 12px; }
+.lead { font-size: 18px; color: var(--ink); }
+.soft { color: var(--ink-soft); }
+
+.stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 28px; list-style: none; }
+@media (max-width: 640px) { .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.stats li { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 16px 18px; }
+.stats b { display: block; font: 600 26px/1.1 var(--sans); letter-spacing: -.02em; }
+.stats span { font: 400 12px/1.4 var(--mono); color: var(--ink-soft); }
+
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+.box { background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; padding: 20px 22px; }
+.box h3 { margin-bottom: 6px; display: flex; align-items: center; gap: 10px; }
+.box p { font-size: 14.5px; color: var(--ink-soft); }
+.k { font: 500 11px/1 var(--mono); color: var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); padding: 4px 6px; border-radius: 4px; }
+
+/* bars */
+.bars { display: grid; gap: 10px; margin-top: 8px; }
+.bar { display: grid; grid-template-columns: 150px 1fr 44px; align-items: center; gap: 12px; font: 400 13px/1.2 var(--mono); }
+.bar .track { height: 10px; border-radius: 99px; background: var(--rule); overflow: hidden; }
+.bar .fill { height: 100%; border-radius: 99px; background: var(--accent); width: calc(var(--v) * 1%); }
+.bar b { font-weight: 500; text-align: right; }
+.bar.rust .fill { background: var(--warm); }
+@media (max-width: 520px) { .bar { grid-template-columns: 110px 1fr 36px; } }
+.practice { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 720px) { .practice { grid-template-columns: 1fr; } }
+.practice h3 { font: 500 12px/1 var(--mono); letter-spacing: .1em; text-transform: uppercase; color: var(--ghost); margin-bottom: 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin-top: 4px; }
+.chips li { font: 400 13px/1 var(--mono); padding: 8px 10px; border-radius: 6px; border: 1px solid var(--rule); background: var(--surface); }
+.chips li b { font-weight: 500; color: var(--accent); margin-left: 6px; }
+
+/* case study */
+.case { background: var(--surface); border: 1px solid var(--rule); border-radius: 10px; overflow: hidden; }
+.case .shot { aspect-ratio: 16 / 7; background: #141416; }
+.case .shot img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.case .body { padding: 26px 28px 28px; }
+.case ol { margin: 14px 0 0 20px; display: grid; gap: 10px; color: var(--ink-soft); }
+.case ol b { color: var(--ink); font-weight: 600; }
+pre { margin-top: 18px; background: var(--code-bg); color: var(--code-ink); border-radius: 8px; padding: 16px 18px; overflow-x: auto; font: 400 13px/1.6 var(--mono); }
+pre .c { color: #8d8f88; }
+pre .s { color: #9ccc8f; }
+pre .kw { color: #8fa2ff; }
+.links { display: flex; flex-wrap: wrap; gap: 10px 18px; margin-top: 20px; font: 500 13px/1 var(--mono); }
+
+/* timeline */
+.timeline { list-style: none; position: relative; margin-left: 6px; }
+.timeline::before { content: ""; position: absolute; left: 0; top: 8px; bottom: 8px; width: 1px; background: var(--rule); }
+.timeline li { position: relative; padding: 0 0 22px 28px; }
+.timeline li::before { content: ""; position: absolute; left: -4px; top: 8px; width: 9px; height: 9px; border-radius: 50%; background: var(--bg); border: 2px solid var(--accent); }
+.timeline .when { font: 500 12px/1.4 var(--mono); color: var(--ghost); letter-spacing: .06em; text-transform: uppercase; }
+.timeline p { color: var(--ink-soft); }
+.timeline strong { color: var(--ink); font-weight: 600; }
+
+.stack { display: grid; gap: 12px; }
+.stack div { display: grid; grid-template-columns: 130px 1fr; gap: 12px; align-items: baseline; padding-bottom: 12px; border-bottom: 1px solid var(--rule); }
+.stack dt { font: 500 12px/1.6 var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--ghost); }
+.stack dd { font-size: 15px; }
+@media (max-width: 520px) { .stack div { grid-template-columns: 1fr; gap: 2px; } }
+
+.contact { background: var(--ink); color: var(--bg); border-radius: 12px; padding: 32px; }
+.contact h2 { color: var(--bg); }
+.contact p { opacity: .8; }
+.contact a { color: var(--bg); }
+.contact .links a { border: 1px solid color-mix(in srgb, var(--bg) 30%, transparent); padding: 9px 12px; border-radius: 6px; text-decoration: none; }
+footer { margin-top: 36px; font: 400 12px/1.6 var(--mono); color: var(--ghost); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<div class="layout">
+
+  <header class="side">
+    <a class="wordmark" href="#top" aria-label="Oteri, top of page">Oteri</a>
+    <h1 id="top">Oteri Avwunudiogba</h1>
+    <p class="role">Software engineer<br>Rust · React · React Native<br>Node.js · PHP</p>
+    <p class="tagline">Eight years owning client web and mobile apps end to end. Now focused on what makes software fast or slow.</p>
+    <nav aria-label="Sections">
+      <ul class="toc">
+        <li><a href="#about">About</a></li>
+        <li><a href="#focus">Focus</a></li>
+        <li><a href="#practice">Practice</a></li>
+        <li><a href="#case">Case study</a></li>
+        <li><a href="#systems">Systems</a></li>
+        <li><a href="#journey">Journey</a></li>
+        <li><a href="#education">Education</a></li>
+        <li><a href="#stack">Stack</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <ul class="social">
+      <li><a href="https://github.com/oteri1337">GitHub</a></li>
+      <li><a href="https://www.linkedin.com/in/oteri1337/">LinkedIn</a></li>
+      <li><a href="https://leetcode.com/u/oteri1337/">LeetCode</a></li>
+      <li><a href="mailto:oteri1337@gmail.com">Email</a></li>
+    </ul>
+  </header>
+
+  <main id="main">
+
+    <section id="about" aria-label="About">
+      <div class="label">About</div>
+      <p class="lead">I'm a full-stack engineer. Since 2019 I have built web and mobile applications for clients, usually as the only developer, which meant owning the whole lifecycle: software and database design, secure system design, REST APIs, CI/CD, backups, deployment and support.</p>
+      <p class="soft">That ownership pulled me deep into how systems behave in production: real-time features, Linux, containers, web servers and security under attack. Today I put most of my energy into the fundamentals that decide whether software is fast or slow, and I practise them deliberately in Rust.</p>
+      <ul class="stats">
+        <li><b>2016</b><span>first website</span></li>
+        <li><b>2019</b><span>freelance since</span></li>
+        <li><b>296</b><span>LeetCode problems solved</span></li>
+        <li><b>192</b><span>of them in Rust</span></li>
+      </ul>
+    </section>
+
+    <section id="focus" aria-labelledby="focus-h">
+      <div class="label">Focus</div>
+      <h2 id="focus-h">What makes a solution fast or slow</h2>
+      <div class="grid2">
+        <div class="box"><h3><span class="k" aria-hidden="true">O(n)</span> Time and space complexity</h3><p>I estimate the cost of an approach before writing it, and pick the algorithm that fits the input size and the memory available.</p></div>
+        <div class="box"><h3><span class="k" aria-hidden="true">fit</span> Data structures</h3><p>Chosen for the access pattern: what gets read, written and searched, and how often, rather than out of habit.</p></div>
+        <div class="box"><h3><span class="k" aria-hidden="true">idx</span> Schemas and indexes</h3><p>Normalised schemas, with indexes designed around the queries an application actually runs, and transactions and row locks where correctness depends on them.</p></div>
+        <div class="box"><h3><span class="k" aria-hidden="true">?</span> Judgement</h3><p>The right tool for each problem, knowing how to scale a system, and recognising when scaling would be overkill.</p></div>
+      </div>
+    </section>
+
+    <section id="practice" aria-labelledby="practice-h">
+      <div class="label">Practice</div>
+      <h2 id="practice-h">Deliberate practice on LeetCode</h2>
+      <p class="soft">I solve problems mostly in Rust, analyse each solution for time and space complexity, and track progress by topic. Figures from <a href="https://leetcode.com/u/oteri1337/">my LeetCode profile</a>, December 2026.</p>
+      <div class="practice" style="margin-top:20px">
+        <div class="box">
+          <h3>Solutions by language</h3>
+          <div class="bars">
+            <div class="bar rust"><span>Rust</span><span class="track"><span class="fill" style="--v:100"></span></span><b>192</b></div>
+            <div class="bar"><span>JavaScript</span><span class="track"><span class="fill" style="--v:45.3"></span></span><b>87</b></div>
+            <div class="bar"><span>MySQL</span><span class="track"><span class="fill" style="--v:9.9"></span></span><b>19</b></div>
+          </div>
+        </div>
+        <div class="box">
+          <h3>Problems by difficulty</h3>
+          <div class="bars">
+            <div class="bar"><span>Easy</span><span class="track"><span class="fill" style="--v:100"></span></span><b>228</b></div>
+            <div class="bar"><span>Medium</span><span class="track"><span class="fill" style="--v:28.1"></span></span><b>64</b></div>
+            <div class="bar"><span>Hard</span><span class="track"><span class="fill" style="--v:1.8"></span></span><b>4</b></div>
+          </div>
+        </div>
+      </div>
+      <h3 style="margin:22px 0 10px">Algorithm areas</h3>
+      <ul class="chips">
+        <li>Sorting<b>36</b></li>
+        <li>Depth-first search<b>27</b></li>
+        <li>Dynamic programming<b>17</b></li>
+        <li>Backtracking<b>15</b></li>
+        <li>Monotonic stacks<b>8</b></li>
+        <li>Breadth-first search</li>
+        <li>Binary trees and BSTs</li>
+        <li>Two pointers</li>
+      </ul>
+    </section>
+
+    <section id="case" aria-labelledby="case-h">
+      <div class="label">Case study</div>
+      <article class="case">
+        <div class="shot"><img src="assets/statements.jpg" alt="Clarity Statements: a drop zone for bank statement PDFs" width="1280" height="800" loading="lazy"></div>
+        <div class="body">
+          <h2 id="case-h">Reading bank statements in the browser</h2>
+          <p class="soft">Statements is part of <a href="https://oteri1337.github.io/clarity/">Clarity</a>, my collection of privacy-first web apps. It turns PDF statements from seven Nigerian banks into one searchable, tagged view of your money, and nothing is ever uploaded.</p>
+          <ol>
+            <li><b>Rebuilding tables from a PDF.</b> pdf.js gives back loose pieces of text with x and y positions. Pieces within a small vertical tolerance are grouped into rows, then placed into columns by their x position, recovering the table the PDF only draws.</li>
+            <li><b>One parser per bank.</b> Each bank has its own layout, and some change it between years. Repeated page furniture such as headers, footers and page numbers is stripped, because it lands inside transactions that cross a page break.</li>
+            <li><b>Safe re-imports in linear time.</b> Each transaction gets a fingerprint from its time, direction and balances. Existing fingerprints are loaded once and every new row is checked in constant time, so merging <i>n</i> new rows into <i>m</i> existing ones costs O(n + m) instead of comparing every pair.</li>
+            <li><b>No backend at all.</b> Data stays in the browser, backups are a JSON file you export and restore, and GitHub Actions deploys the static site to GitHub Pages. No framework, no build step.</li>
+          </ol>
+<pre><code><span class="c">// Condensed from statements.html</span>
+<span class="kw">const</span> fpKey = (t) =&gt; <span class="s">`${t.created_at}|${t.transfer_type}|${t.balance_after}|${t.balance_before}`</span>;
+
+<span class="kw">const</span> seen = <span class="kw">new</span> Set();
+<span class="kw">for</span> (<span class="kw">const</span> t <span class="kw">of</span> existing) seen.add(fpKey(t));   <span class="c">// O(m)</span>
+<span class="kw">for</span> (<span class="kw">const</span> r <span class="kw">of</span> rows) {                          <span class="c">// O(n)</span>
+  <span class="kw">const</span> k = fpKey(r);
+  <span class="kw">if</span> (seen.has(k)) { skipped++; <span class="kw">continue</span>; }
+  seen.add(k);
+  fresh.push(r);
+}</code></pre>
+          <div class="links">
+            <a href="https://oteri1337.github.io/clarity/statements.html">Open Statements ↗</a>
+            <a href="https://github.com/oteri1337/clarity">Source on GitHub ↗</a>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section id="systems" aria-labelledby="systems-h">
+      <div class="label">Systems</div>
+      <h2 id="systems-h">What I've run in production</h2>
+      <div class="grid2">
+        <div class="box"><h3>Real-time</h3><p>Live updates and charts over Server-Sent Events and WebSockets, choosing between them and plain HTTP per feature by latency, data direction and load.</p></div>
+        <div class="box"><h3>Linux and containers</h3><p>Debian servers run with least privilege: users, groups and permissions, capabilities, systemd. How containers differ from virtual machines and work under the hood, with Docker and Podman in practice.</p></div>
+        <div class="box"><h3>Web servers</h3><p>How Caddy, Nginx and Traefik handle reverse proxying, load balancing and rate limiting in front of an application.</p></div>
+        <div class="box"><h3>Security</h3><p>Monitoring and alerting that detect attacks and block malicious traffic, built after client applications came under attack, plus on-call incident response under pressure.</p></div>
+        <div class="box"><h3>Delivery</h3><p>CI/CD with GitHub Actions, scripted rsync-over-SSH deploys, cron jobs for scheduled work and automated backups.</p></div>
+        <div class="box"><h3>Data</h3><p>MySQL, MariaDB and PostgreSQL schema design, query-driven indexes, transactions and row locking, and read-through caching with Redis.</p></div>
+      </div>
+    </section>
+
+    <section id="journey" aria-labelledby="journey-h">
+      <div class="label">Journey</div>
+      <h2 id="journey-h">From a student blog to production systems</h2>
+      <ol class="timeline">
+        <li><span class="when">2015</span><p>Start a <strong>B.Sc. in Physics</strong> at the Federal University of Petroleum Resources (FUPRE).</p></li>
+        <li><span class="when">2016</span><p>Found <a href="https://fupreblog.blogspot.com/">Fupreblog</a>, a blog for FUPRE students on Blogger. Teach myself <strong>HTML, CSS, JavaScript and SEO</strong> to grow it and monetise it with Google AdSense, and run it through all four years at university.</p></li>
+        <li><span class="when">2019</span><p>Graduate and go freelance. First projects: <strong>CRUD applications in PHP and MySQL</strong>.</p></li>
+        <li><span class="when">Next</span><p>Client apps in <strong>React and React Native</strong> on shared REST APIs, then <strong>real-time</strong> features over Server-Sent Events and WebSockets, and cron jobs for scheduled work.</p></li>
+        <li><span class="when">Next</span><p>Deploy everywhere from cPanel, Heroku and Render to my own servers over FTP, rsync and SSH, then move from platforms like Dokploy to <strong>Linux and containers</strong>.</p></li>
+        <li><span class="when">Next</span><p>Client applications come under cyber attack. Build <strong>monitoring and alerting</strong>, block malicious traffic and take on-call incident response.</p></li>
+        <li><span class="when">2026</span><p>Build <a href="https://oteri1337.github.io/clarity/">Clarity</a> and practise <strong>algorithms in Rust</strong> on LeetCode.</p></li>
+      </ol>
+    </section>
+
+    <section id="education" aria-labelledby="education-h">
+      <div class="label">Education</div>
+      <h2 id="education-h">B.Sc. Physics, 2015 to 2019</h2>
+      <p class="soft">Federal University of Petroleum Resources (FUPRE), Effurun, Nigeria. Physics trained me to model problems mathematically and to reason about how systems behave as they grow, habits I now bring to algorithms and system performance.</p>
+      <h3 style="margin:20px 0 10px">Relevant coursework</h3>
+      <ul class="chips">
+        <li>Introduction to Computer Science</li>
+        <li>Computer Programming</li>
+        <li>Introduction to File Processing</li>
+        <li>Computational Physics</li>
+        <li>Numerical Analysis</li>
+        <li>Statistical Methods</li>
+        <li>Mathematical Methods for Physics I and II</li>
+        <li>Vector and Tensor Analysis</li>
+        <li>Differential Equations</li>
+        <li>Digital Electronics</li>
+        <li>Electric Circuits and Electronics</li>
+      </ul>
+    </section>
+
+    <section id="stack" aria-labelledby="stack-h">
+      <div class="label">Stack</div>
+      <h2 id="stack-h">Tools I use</h2>
+      <dl class="stack">
+        <div><dt>Languages</dt><dd>Rust · JavaScript · PHP · SQL · Bash</dd></div>
+        <div><dt>Front end</dt><dd>React · React Native (Expo) · HTML · CSS</dd></div>
+        <div><dt>Back end</dt><dd>Node.js (Express) · PHP (Slim, Eloquent) · REST · Server-Sent Events · WebSockets</dd></div>
+        <div><dt>Data</dt><dd>MySQL · MariaDB · PostgreSQL · Redis</dd></div>
+        <div><dt>Operations</dt><dd>Linux (Debian) · systemd · Docker · Podman · Caddy · Nginx · Traefik</dd></div>
+        <div><dt>Tools</dt><dd>Git · GitHub Actions · rsync · SSH</dd></div>
+      </dl>
+    </section>
+
+    <section id="contact" aria-labelledby="contact-h">
+      <div class="contact">
+        <h2 id="contact-h">Let's talk</h2>
+        <p>I'm looking forward to learning and working in a team environment.</p>
+        <div class="links">
+          <a href="mailto:oteri1337@gmail.com">oteri1337@gmail.com</a>
+          <a href="https://www.linkedin.com/in/oteri1337/">LinkedIn</a>
+          <a href="https://github.com/oteri1337">GitHub</a>
+          <a href="https://leetcode.com/u/oteri1337/">LeetCode</a>
+        </div>
+      </div>
+      <footer>Need an app built? See my <a href="https://oteri1337.github.io/portfolio/">client portfolio</a>. · Hand-written HTML and CSS, hosted on GitHub Pages.</footer>
+    </section>
+
+  </main>
+</div>
+
+<script>
+// Highlight the section in view in the sidebar.
+const links = [...document.querySelectorAll('.toc a')];
+const byId = new Map(links.map((a) => [a.hash.slice(1), a]));
+const io = new IntersectionObserver((entries) => {
+  for (const e of entries) {
+    if (!e.isIntersecting) continue;
+    links.forEach((a) => a.classList.remove('on'));
+    byId.get(e.target.id)?.classList.add('on');
+  }
+}, { rootMargin: '-30% 0px -60% 0px' });
+document.querySelectorAll('main section[id]').forEach((s) => io.observe(s));
+</script>
+</body>
+</html>
