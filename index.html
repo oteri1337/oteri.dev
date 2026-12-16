@@ -241,6 +241,45 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
       </div>
     </article>
 
+    <article class="card project" aria-labelledby="ehub-h">
+      <div class="body">
+        <div class="p-head">
+          <img src="assets/ehub-logo.png" alt="" width="42" height="42">
+          <div>
+            <h3 id="ehub-h">Ehub</h3>
+            <div class="p-meta"><span>Student Library &amp; Community App · 2020</span></div>
+          </div>
+          <ul class="tech">
+            <li><svg aria-hidden="true"><use href="#i-expo"/></svg>Expo</li>
+            <li><svg aria-hidden="true"><use href="#i-git"/></svg>Git</li>
+            <li><svg aria-hidden="true"><use href="#i-php"/></svg>PHP</li>
+            <li><svg aria-hidden="true"><use href="#i-react"/></svg>React</li>
+            <li><svg aria-hidden="true"><use href="#i-react"/></svg>React Native</li>
+            <li><svg aria-hidden="true"><use href="#i-slim"/></svg>Slim 4</li>
+            <li><svg aria-hidden="true"><use href="#i-sql"/></svg>SQL</li>
+          </ul>
+        </div>
+        <div class="p-sum">
+          <p>A library and community app for university students, built once with React Native and Expo for Android, iOS and the web, and published on the Google Play Store and the Apple App Store. Its centre is a library of e-books and course PDFs that students can download and read offline, so studying doesn't depend on having data or a signal.</p>
+          <p><b>Library.</b> Books appear as a grid of covers, sorted into categories. A book's page shows its cover, file size and description, with Read Now to open it in the app and a download button to keep it on the phone. Once downloaded, it opens without a connection, and the size shown up front tells students how much data a download will use.</p>
+          <p><b>Community.</b> Alongside the library, the app has four more tabs. Community lists the students with their departments, Home is a news feed of posts with photos and comment counts, Forum holds discussion topics for sharing ideas, and Messages is one-to-one chat.</p>
+          <p><b>Backend.</b> The app talks to a Slim 4 REST API in PHP, managed through a React admin panel. Admins upload PDFs with their cover images and file them into groups and parent groups, which become the library's categories. They also post events and forum topics, verify students' IDs, and reach users by email or push notification.</p>
+        </div>
+
+        <div class="p-stack">
+        <div class="p-meta p-foot"><button type="button" class="p-link" data-shots="ehub" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></div>
+        </div>
+      </div>
+      <template id="shots-ehub">
+      <figure class="lb-shot"><img src="assets/ehub/1-onboarding.jpg" alt="Ehub app screenshot. Welcome screens on first launch" width="750" height="1622"><figcaption>Welcome screens on first launch</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/ehub/2-home.jpg" alt="Ehub app screenshot. Home: the news feed" width="750" height="1622"><figcaption>Home: the news feed</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/ehub/3-community.jpg" alt="Ehub app screenshot. Community: students and their departments" width="750" height="1622"><figcaption>Community: students and their departments</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/ehub/4-messages.jpg" alt="Ehub app screenshot. Messages: one-to-one chat" width="750" height="1622"><figcaption>Messages: one-to-one chat</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/ehub/5-library.jpg" alt="Ehub app screenshot. Library: books by cover" width="750" height="1622"><figcaption>Library: books by cover</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/ehub/6-book.jpg" alt="Ehub app screenshot. A book, ready to read or download for offline reading" width="750" height="1622"><figcaption>A book, ready to read or download for offline reading</figcaption></figure>
+      </template>
+    </article>
+
     <article class="card project" aria-labelledby="washer-h">
       <div class="body">
         <div class="p-head">
@@ -270,43 +309,6 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
       </div>
     </article>
 
-    <article class="card project" aria-labelledby="ehub-h">
-      <div class="body">
-        <div class="p-head">
-          <img src="assets/ehub-logo.png" alt="" width="42" height="42">
-          <div>
-            <h3 id="ehub-h">Ehub</h3>
-            <div class="p-meta"><span>Student Library &amp; Community App · 2020</span></div>
-          </div>
-          <ul class="tech">
-            <li><svg aria-hidden="true"><use href="#i-expo"/></svg>Expo</li>
-            <li><svg aria-hidden="true"><use href="#i-git"/></svg>Git</li>
-            <li><svg aria-hidden="true"><use href="#i-php"/></svg>PHP</li>
-            <li><svg aria-hidden="true"><use href="#i-react"/></svg>React</li>
-            <li><svg aria-hidden="true"><use href="#i-react"/></svg>React Native</li>
-            <li><svg aria-hidden="true"><use href="#i-sql"/></svg>SQL</li>
-          </ul>
-        </div>
-        <div class="p-sum">
-          <p>A library and community app for university students, built once with React Native and Expo for Android, iOS and the web, and published on the Google Play Store and the Apple App Store. Its centre is a library of e-books and course PDFs that students can download and read offline, so studying doesn't depend on having data or a signal.</p>
-          <p><b>Library.</b> Books appear as a grid of covers, sorted into categories. A book's page shows its cover, file size and description, with Read Now to open it in the app and a download button to keep it on the phone. Once downloaded, it opens without a connection, and the size shown up front tells students how much data a download will use.</p>
-          <p><b>Community.</b> Alongside the library, the app has four more tabs. Community lists the students with their departments, Home is a news feed of posts with photos and comment counts, Forum holds discussion topics for sharing ideas, and Messages is one-to-one chat.</p>
-          <p><b>Backend.</b> The app talks to a REST API in PHP, managed through a React admin panel. Admins upload PDFs with their cover images and file them into groups and parent groups, which become the library's categories. They also post events and forum topics, verify students' IDs, and reach users by email or push notification.</p>
-        </div>
-
-        <div class="p-stack">
-        <div class="p-meta p-foot"><button type="button" class="p-link" data-shots="ehub" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></div>
-        </div>
-      </div>
-      <template id="shots-ehub">
-      <figure class="lb-shot"><img src="assets/ehub/1-onboarding.jpg" alt="Ehub app screenshot. Welcome screens on first launch" width="750" height="1622"><figcaption>Welcome screens on first launch</figcaption></figure>
-      <figure class="lb-shot"><img src="assets/ehub/2-home.jpg" alt="Ehub app screenshot. Home: the news feed" width="750" height="1622"><figcaption>Home: the news feed</figcaption></figure>
-      <figure class="lb-shot"><img src="assets/ehub/3-community.jpg" alt="Ehub app screenshot. Community: students and their departments" width="750" height="1622"><figcaption>Community: students and their departments</figcaption></figure>
-      <figure class="lb-shot"><img src="assets/ehub/4-messages.jpg" alt="Ehub app screenshot. Messages: one-to-one chat" width="750" height="1622"><figcaption>Messages: one-to-one chat</figcaption></figure>
-      <figure class="lb-shot"><img src="assets/ehub/5-library.jpg" alt="Ehub app screenshot. Library: books by cover" width="750" height="1622"><figcaption>Library: books by cover</figcaption></figure>
-      <figure class="lb-shot"><img src="assets/ehub/6-book.jpg" alt="Ehub app screenshot. A book, ready to read or download for offline reading" width="750" height="1622"><figcaption>A book, ready to read or download for offline reading</figcaption></figure>
-      </template>
-    </article>
 
     <article class="card project" aria-labelledby="statements-h">
       <div class="body">
