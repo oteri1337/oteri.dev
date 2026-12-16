@@ -8,7 +8,7 @@
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Oteri Avwunudiogba">
 <meta property="og:title" content="Oteri Avwunudiogba">
-<meta property="og:description" content="Projects and their architecture: a crypto exchange, a payments marketplace, in-browser PDF parsing, a typing trainer. Rust · React · React Native · Node.js · PHP.">
+<meta property="og:description" content="Projects and their architecture: a crypto exchange, a payments marketplace, in-browser PDF parsing, a typing trainer. Rust · JavaScript · PHP.">
 <meta property="og:url" content="https://oteri1337.github.io/engineering/">
 <meta property="og:image" content="https://oteri1337.github.io/engineering/og-image.png">
 <meta property="og:image:width" content="1200">
@@ -112,7 +112,9 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
 .p-sum p + p { margin-top: 10px; }
 .p-sum b { font-weight: 600; }
 .tech { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
-.tech li { display: inline-flex; align-items: center; gap: 7px; background: var(--bg); border-radius: 99px; padding: 5px 12px 5px 6px; font-size: 14px; line-height: 1.2; }
+.tech li { display: inline-flex; background: var(--bg); border-radius: 99px; font-size: 14px; line-height: 1.2; }
+.tech a { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 6px; border-radius: 99px; color: inherit; transition: box-shadow .15s ease; }
+.tech a:hover { text-decoration: none; box-shadow: inset 0 0 0 1px var(--line); }
 .tech svg { width: 22px; height: 22px; flex: none; }
 .p-foot { margin-top: 14px; }
 button.p-link { background: none; border: 0; cursor: pointer; font: inherit; }
@@ -191,7 +193,7 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
 
   <header class="intro">
     <h1>Oteri Avwunudiogba</h1>
-    <p class="role">Software Engineer · Rust · React · React Native · Node.js · PHP</p>
+    <p class="role">Software Engineer · Rust · JavaScript · PHP</p>
     <button class="theme" type="button" id="theme" aria-label="Switch to dark theme">
       <svg class="moon" aria-hidden="true"><use href="#i-moon"/></svg>
       <svg class="sun" aria-hidden="true"><use href="#i-sun"/></svg>
@@ -217,13 +219,13 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
             <div class="p-meta"><span>Crypto Exchange · 2020</span></div>
           </div>
           <ul class="tech">
-            <li><svg aria-hidden="true"><use href="#i-btc"/></svg>bitcore</li>
-            <li><svg aria-hidden="true"><use href="#i-express"/></svg>Express</li>
-            <li><svg aria-hidden="true"><use href="#i-git"/></svg>Git</li>
-            <li><svg aria-hidden="true"><use href="#i-node"/></svg>Node.js</li>
-            <li><svg aria-hidden="true"><use href="#i-react"/></svg>React</li>
-            <li><svg aria-hidden="true"><use href="#i-sql"/></svg>SQL</li>
-            <li><svg aria-hidden="true"><use href="#i-eth"/></svg>web3.js</li>
+            <li><a href="https://bitcore.io/" title="https://bitcore.io/"><svg aria-hidden="true"><use href="#i-btc"/></svg>bitcore</a></li>
+            <li><a href="https://expressjs.com/" title="https://expressjs.com/"><svg aria-hidden="true"><use href="#i-express"/></svg>Express</a></li>
+            <li><a href="https://git-scm.com/" title="https://git-scm.com/"><svg aria-hidden="true"><use href="#i-git"/></svg>Git</a></li>
+            <li><a href="https://nodejs.org/" title="https://nodejs.org/"><svg aria-hidden="true"><use href="#i-node"/></svg>Node.js</a></li>
+            <li><a href="https://react.dev/" title="https://react.dev/"><svg aria-hidden="true"><use href="#i-react"/></svg>React</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/SQL" title="https://en.wikipedia.org/wiki/SQL"><svg aria-hidden="true"><use href="#i-sql"/></svg>SQL</a></li>
+            <li><a href="https://github.com/web3/web3.js" title="https://github.com/web3/web3.js"><svg aria-hidden="true"><use href="#i-eth"/></svg>web3.js</a></li>
           </ul>
         </div>
         <div class="p-sum">
@@ -250,20 +252,20 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
             <div class="p-meta"><span>Student Library &amp; Community App · 2020</span></div>
           </div>
           <ul class="tech">
-            <li><svg aria-hidden="true"><use href="#i-expo"/></svg>Expo</li>
-            <li><svg aria-hidden="true"><use href="#i-git"/></svg>Git</li>
-            <li><svg aria-hidden="true"><use href="#i-php"/></svg>PHP</li>
-            <li><svg aria-hidden="true"><use href="#i-react"/></svg>React</li>
-            <li><svg aria-hidden="true"><use href="#i-react"/></svg>React Native</li>
-            <li><svg aria-hidden="true"><use href="#i-slim"/></svg>Slim 4</li>
-            <li><svg aria-hidden="true"><use href="#i-sql"/></svg>SQL</li>
+            <li><a href="https://expo.dev/" title="https://expo.dev/"><svg aria-hidden="true"><use href="#i-expo"/></svg>Expo</a></li>
+            <li><a href="https://git-scm.com/" title="https://git-scm.com/"><svg aria-hidden="true"><use href="#i-git"/></svg>Git</a></li>
+            <li><a href="https://www.php.net/" title="https://www.php.net/"><svg aria-hidden="true"><use href="#i-php"/></svg>PHP</a></li>
+            <li><a href="https://react.dev/" title="https://react.dev/"><svg aria-hidden="true"><use href="#i-react"/></svg>React</a></li>
+            <li><a href="https://reactnative.dev/" title="https://reactnative.dev/"><svg aria-hidden="true"><use href="#i-react"/></svg>React Native</a></li>
+            <li><a href="https://www.slimframework.com/" title="https://www.slimframework.com/"><svg aria-hidden="true"><use href="#i-slim"/></svg>Slim</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/SQL" title="https://en.wikipedia.org/wiki/SQL"><svg aria-hidden="true"><use href="#i-sql"/></svg>SQL</a></li>
           </ul>
         </div>
         <div class="p-sum">
           <p>A library and community app for university students, built once with React Native and Expo for Android, iOS and the web, and published on the Google Play Store and the Apple App Store. Its centre is a library of e-books and course PDFs that students can download and read offline, so studying doesn't depend on having data or a signal.</p>
           <p><b>Library.</b> Books appear as a grid of covers, sorted into categories. A book's page shows its cover, file size and description, with Read Now to open it in the app and a download button to keep it on the phone. Once downloaded, it opens without a connection, and the size shown up front tells students how much data a download will use.</p>
           <p><b>Community.</b> Alongside the library, the app has four more tabs. Community lists the students with their departments, Home is a news feed of posts with photos and comment counts, Forum holds discussion topics for sharing ideas, and Messages is one-to-one chat.</p>
-          <p><b>Backend.</b> The app talks to a Slim 4 REST API in PHP, managed through a React admin panel. Admins upload PDFs with their cover images and file them into groups and parent groups, which become the library's categories. They also post events and forum topics, verify students' IDs, and reach users by email or push notification.</p>
+          <p><b>Backend.</b> The app talks to a Slim REST API in PHP, managed through a React admin panel. Admins upload PDFs with their cover images and file them into groups and parent groups, which become the library's categories. They also post events and forum topics, verify students' IDs, and reach users by email or push notification.</p>
         </div>
 
         <div class="p-stack">
@@ -289,17 +291,17 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
             <div class="p-meta"><span>Laundry App · 2026</span></div>
           </div>
           <ul class="tech">
-            <li><svg aria-hidden="true"><use href="#i-eloquent"/></svg>Eloquent</li>
-            <li><svg aria-hidden="true"><use href="#i-git"/></svg>Git</li>
-            <li><svg aria-hidden="true"><use href="#i-php"/></svg>PHP</li>
-            <li><svg aria-hidden="true"><use href="#i-react"/></svg>React</li>
-            <li><svg aria-hidden="true"><use href="#i-slim"/></svg>Slim 4</li>
-            <li><svg aria-hidden="true"><use href="#i-sql"/></svg>SQL</li>
+            <li><a href="https://laravel.com/docs/eloquent" title="https://laravel.com/docs/eloquent"><svg aria-hidden="true"><use href="#i-eloquent"/></svg>Eloquent</a></li>
+            <li><a href="https://git-scm.com/" title="https://git-scm.com/"><svg aria-hidden="true"><use href="#i-git"/></svg>Git</a></li>
+            <li><a href="https://www.php.net/" title="https://www.php.net/"><svg aria-hidden="true"><use href="#i-php"/></svg>PHP</a></li>
+            <li><a href="https://react.dev/" title="https://react.dev/"><svg aria-hidden="true"><use href="#i-react"/></svg>React</a></li>
+            <li><a href="https://www.slimframework.com/" title="https://www.slimframework.com/"><svg aria-hidden="true"><use href="#i-slim"/></svg>Slim</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/SQL" title="https://en.wikipedia.org/wiki/SQL"><svg aria-hidden="true"><use href="#i-sql"/></svg>SQL</a></li>
           </ul>
         </div>
         <div class="p-sum">
           <p>A two-sided marketplace connecting customers with independent washers and laundry businesses, for on-site washing or pickup and delivery, with payments held in escrow until the customer confirms.</p>
-          <p>A React single-page app serves the customer, provider and admin dashboards, and a CMS-driven Twig site serves the public pages. Both talk to a Slim 4 REST API in PHP, where each role's routes sit behind their own sign-in middleware, every request passes a CSRF check, and sign-up, sign-in and password resets are rate-limited. Controllers call domain services for the order flow, pricing, payments, the settlement and wallet ledger, disputes, rewards and notifications, which use Eloquent over a SQL database with Phinx migrations. Paystack and Flutterwave sit behind one payment gateway interface, and a cron job runs every minute under a file lock to re-check pending payments, expire unpaid orders, auto-confirm deliveries and send queued emails.</p>
+          <p>A React single-page app serves the customer, provider and admin dashboards, and a CMS-driven Twig site serves the public pages. Both talk to a Slim REST API in PHP, where each role's routes sit behind their own sign-in middleware, every request passes a CSRF check, and sign-up, sign-in and password resets are rate-limited. Controllers call domain services for the order flow, pricing, payments, the settlement and wallet ledger, disputes, rewards and notifications, which use Eloquent over a SQL database with Phinx migrations. Paystack and Flutterwave sit behind one payment gateway interface, and a cron job runs every minute under a file lock to re-check pending payments, expire unpaid orders, auto-confirm deliveries and send queued emails.</p>
           <p>A payment can arrive by both redirect and webhook, so processing is idempotent and row-locked, and the amount and currency must match exactly, which means no payment is counted twice. Funds are held until the customer confirms, then split into platform commission and provider earnings. Provider balances are derived from ledger entries rather than kept in a balance column, so they can't drift. Disputes freeze funds, and refunds go back through the gateway that took the payment. When the laundry is weighed, the order is re-priced: overpayments are refunded automatically, and the job waits until any balance due is paid.</p>
           <p>Accepting a job is a single conditional UPDATE, so two providers can never claim the same order. Beyond the CSRF tokens and rate limits, gateway credentials are encrypted with libsodium, money and security events go to an audit log, and a customer's contact details are shown only to the provider who needs them.</p>
         </div>
@@ -319,11 +321,11 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
             <div class="p-meta"><span>Analytics From Bank Statements · 2026</span></div>
           </div>
           <ul class="tech">
-            <li><svg aria-hidden="true"><use href="#i-css"/></svg>CSS</li>
-            <li><svg aria-hidden="true"><use href="#i-git"/></svg>Git</li>
-            <li><svg aria-hidden="true"><use href="#i-html"/></svg>HTML</li>
-            <li><svg aria-hidden="true"><use href="#i-js"/></svg>JavaScript</li>
-            <li><svg aria-hidden="true"><use href="#i-pdf"/></svg>pdf.js</li>
+            <li><a href="https://en.wikipedia.org/wiki/CSS" title="https://en.wikipedia.org/wiki/CSS"><svg aria-hidden="true"><use href="#i-css"/></svg>CSS</a></li>
+            <li><a href="https://git-scm.com/" title="https://git-scm.com/"><svg aria-hidden="true"><use href="#i-git"/></svg>Git</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/HTML" title="https://en.wikipedia.org/wiki/HTML"><svg aria-hidden="true"><use href="#i-html"/></svg>HTML</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/JavaScript" title="https://en.wikipedia.org/wiki/JavaScript"><svg aria-hidden="true"><use href="#i-js"/></svg>JavaScript</a></li>
+            <li><a href="https://mozilla.github.io/pdf.js/" title="https://mozilla.github.io/pdf.js/"><svg aria-hidden="true"><use href="#i-pdf"/></svg>pdf.js</a></li>
           </ul>
         </div>
         <div class="p-sum">
@@ -348,11 +350,11 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
             <div class="p-meta"><span>Typing Practice App · 2026</span></div>
           </div>
           <ul class="tech">
-            <li><svg aria-hidden="true"><use href="#i-claude"/></svg>Claude</li>
-            <li><svg aria-hidden="true"><use href="#i-css"/></svg>CSS</li>
-            <li><svg aria-hidden="true"><use href="#i-git"/></svg>Git</li>
-            <li><svg aria-hidden="true"><use href="#i-html"/></svg>HTML</li>
-            <li><svg aria-hidden="true"><use href="#i-js"/></svg>JavaScript</li>
+            <li><a href="https://www.anthropic.com/claude" title="https://www.anthropic.com/claude"><svg aria-hidden="true"><use href="#i-claude"/></svg>Claude</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/CSS" title="https://en.wikipedia.org/wiki/CSS"><svg aria-hidden="true"><use href="#i-css"/></svg>CSS</a></li>
+            <li><a href="https://git-scm.com/" title="https://git-scm.com/"><svg aria-hidden="true"><use href="#i-git"/></svg>Git</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/HTML" title="https://en.wikipedia.org/wiki/HTML"><svg aria-hidden="true"><use href="#i-html"/></svg>HTML</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/JavaScript" title="https://en.wikipedia.org/wiki/JavaScript"><svg aria-hidden="true"><use href="#i-js"/></svg>JavaScript</a></li>
           </ul>
         </div>
         <div class="p-sum">
