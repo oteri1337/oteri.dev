@@ -93,11 +93,10 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
 /* ---------- projects ---------- */
 .project { padding: 0; overflow: hidden; }
 .project + .project { margin-top: 20px; }
-.project .body { padding: 18px 16px 20px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "sum" "stack" "dec"; }
+.project .body { padding: 18px 16px 20px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "sum" "stack"; }
 .p-head { grid-area: head; }
 .p-sum { grid-area: sum; }
 .p-stack { grid-area: stack; }
-.p-dec { grid-area: dec; }
 .p-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .p-head .tech { margin-left: auto; justify-content: flex-end; }
 @media (max-width: 760px) { .p-head .tech { margin-left: 0; width: 100%; justify-content: flex-start; } }
@@ -106,16 +105,13 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
 .p-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 14px; color: var(--soft); margin-top: 2px; }
 .p-sum { margin-top: 12px; }
 .p-sum p + p { margin-top: 10px; }
-.label-sm { margin: 18px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--soft); }
 .tech { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
 .tech li { display: inline-flex; align-items: center; gap: 7px; background: var(--bg); border-radius: 99px; padding: 5px 12px 5px 6px; font-size: 14px; line-height: 1.2; }
 .tech svg { width: 22px; height: 22px; flex: none; }
 .also { margin-top: 10px; font-size: 14px; color: var(--soft); }
 .p-stack .also { margin-top: 12px; }
 
-.decisions { margin-top: 8px; padding-left: 20px; display: grid; gap: 9px; }
-.decisions b { font-weight: 600; }
-.decisions code { font-family: var(--mono); font-size: .88em; }
+.p-sum code { font-family: var(--mono); font-size: .88em; }
 
 /* ---------- education ---------- */
 .edu { padding: 18px 16px 20px; }
@@ -199,19 +195,14 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
         </div>
         <div class="p-sum">
           <p>Turns PDF bank statements from seven Nigerian banks (GTBank, Kuda, OPay, Moniepoint, ALAT, Chipper Cash and Barter) into one searchable, tagged view of your money, with cash-flow charts. Part of <a href="https://oteri1337.github.io/clarity/">Clarity</a>, my privacy-first web apps: statements never leave the device.</p>
-          <p>It runs entirely in the browser, with no server. pdf.js pulls out each page's text along with its x and y position, and the app rebuilds the table the PDF only draws by grouping that text into rows and columns. A parser for each bank and layout version turns the rows into transactions, stripping repeated headers, footers and page numbers and validating account numbers. Transactions repeated across overlapping statements are skipped in linear time using a fingerprint of their time, direction and balances. Everything is stored in IndexedDB and localStorage, with a JSON backup to export and restore.</p>
+          <p>It runs entirely in the browser, with no backend: no accounts, nothing uploaded and no server to secure or pay for. It's a static site with no framework and no build step, deployed to GitHub Pages by GitHub Actions.</p>
+          <p>PDFs draw tables rather than storing them, so instead of trusting the text order, pdf.js pulls out each page's text with its x and y position and the app groups it back into rows and columns, which works reliably across banks. Each bank has its own format, and some change it between years, so there's a small parser for each bank and layout version, tested against real statements. The parsers turn rows into transactions, stripping repeated headers, footers and page numbers and validating account numbers.</p>
+          <p>Re-importing overlapping statements stays fast: the fingerprints of saved transactions (time, direction and balances) are loaded once and each new row is checked in constant time, so removing duplicates costs O(n + m) instead of comparing every pair. Everything is stored in IndexedDB and localStorage, with a JSON backup to export and restore.</p>
         </div>
 
         <div class="p-stack">
         <p class="also">Also uses IndexedDB and localStorage for storage, deployed by GitHub Actions.</p>
         </div>
-        <div class="p-dec"><p class="label-sm">Design decisions</p>
-        <ol class="decisions">
-          <li><b>Rebuild the table instead of trusting text order.</b> PDFs draw tables; they don't store them. Grouping by position recovers rows and columns reliably across banks.</li>
-          <li><b>One parser per bank and layout.</b> Each bank has its own format, and some change it between years, so every parser stays small and testable against real statements.</li>
-          <li><b>Linear-time de-duplication.</b> Existing fingerprints are loaded once and each new row is checked in constant time, so re-importing overlapping statements costs O(n + m) instead of comparing every pair.</li>
-          <li><b>No backend.</b> No accounts, nothing uploaded, no server to secure or pay for. A static site deployed to GitHub Pages by GitHub Actions, with no framework and no build step.</li>
-        </ol></div>
       </div>
     </article>
 
@@ -237,19 +228,13 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
         <div class="p-sum">
           <p>A two-sided marketplace connecting customers with independent washers and laundry businesses, for on-site washing or pickup and delivery, with payments held in escrow until the customer confirms. About 16,000 lines across 28 tables.</p>
           <p>A React 19 single-page app serves the customer, provider and admin dashboards, and a CMS-driven Twig site serves the public pages. Both talk to a Slim 4 REST API in PHP 8.2, where each role's routes sit behind their own middleware for sessions, CSRF tokens and rate limits. Controllers call domain services for the order flow, pricing, payments, the settlement and wallet ledger, disputes, rewards and notifications, which use Eloquent over MySQL with Phinx migrations. Paystack and Flutterwave sit behind one payment gateway interface, and a cron job runs every minute under a file lock to re-check pending payments, expire unpaid orders, auto-confirm deliveries and send queued emails.</p>
+          <p>A payment can arrive by both redirect and webhook, so processing is idempotent and row-locked, and the amount and currency must match exactly, which means no payment is counted twice. Funds are held until the customer confirms, then split into platform commission and provider earnings. Provider balances are derived from ledger entries rather than kept in a balance column, so they can't drift. Disputes freeze funds, and refunds go back through the gateway that took the payment. When the laundry is weighed, the order is re-priced: overpayments are refunded automatically, and the job waits until any balance due is paid.</p>
+          <p>Accepting a job is a single conditional UPDATE, so two providers can never claim the same order. Beyond the CSRF tokens and rate limits, gateway credentials are encrypted with libsodium, money and security events go to an audit log, and a customer's contact details are shown only to the provider who needs them.</p>
         </div>
 
         <div class="p-stack">
         <p class="also">Also uses the Paystack and Flutterwave APIs, libsodium, PHPMailer and cron.</p>
         </div>
-        <div class="p-dec"><p class="label-sm">Design decisions</p>
-        <ol class="decisions">
-          <li><b>Payments that can't be counted twice.</b> A payment can arrive by redirect and by webhook. Processing is idempotent and row-locked, and the amount and currency must match exactly.</li>
-          <li><b>A ledger, not a balance column.</b> Funds are held until the customer confirms, then split into platform commission and provider earnings. Provider balances are derived from ledger entries, so they cannot drift. Disputes freeze funds, and refunds go back through the gateway that took the payment.</li>
-          <li><b>Race-free job assignment.</b> Accepting a job is one conditional UPDATE, so two providers can never claim the same order.</li>
-          <li><b>Pricing that follows the laundry.</b> When items are weighed, the order is re-priced: overpayments are refunded automatically, and the job waits until any balance due is paid.</li>
-          <li><b>Security by default.</b> CSRF protection, rate limiting, gateway credentials encrypted with libsodium, an audit log for money and security events, and customer contact details shown only to the provider who needs them.</li>
-        </ol></div>
       </div>
     </article>
 
@@ -270,19 +255,13 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
         </div>
         <div class="p-sum">
           <p>A touch-typing trainer with live speed and accuracy, an on-screen keyboard that shows which finger to use, your own practice text, and code practice in HTML, JavaScript, CSS and Rust.</p>
-          <p>It runs entirely in the browser. One table of keys, holding each key's position, width and finger, draws the SVG keyboard and drives the finger hints, and a reverse map gives each character's key and whether it needs Shift. Keystrokes come from physical keyboards and, through a hidden input, from phone keyboards. The typing engine marks each character done, fixed or missed and counts misses per character, which feed the speed, accuracy and weakest-keys results. Key sounds and music come from Web Audio, and settings and best speeds are saved in localStorage.</p>
+          <p>It runs entirely in the browser, and the keyboard is data: one table of keys, holding each key's position, width and finger, draws the SVG keyboard, drives the finger hints and gives each character's key and whether it needs Shift, so the keyboard and the hints can never disagree. Keystrokes come from physical keyboards and, because on-screen keyboards don't send reliable key events, from a hidden input that catches what phone keyboards type, ignoring input-method composition.</p>
+          <p>The typing engine marks each character done, fixed or missed and tracks mistakes per position and per character, so the end screen shows the keys that cost you the most. Speed is timed with <code>performance.now()</code>: words per minute is characters typed ÷ 5 per minute, and in code mode the indentation filled in after Enter, like an editor's auto-indent, doesn't count. Key sounds and music come from Web Audio, and settings and best speeds are saved in localStorage.</p>
         </div>
 
         <div class="p-stack">
         <p class="also">Also uses SVG, the Web Audio API and localStorage, deployed by GitHub Actions.</p>
         </div>
-        <div class="p-dec"><p class="label-sm">Design decisions</p>
-        <ol class="decisions">
-          <li><b>The keyboard is data.</b> One table of keys drives the drawing, the finger hints and the character lookup, so the keyboard and the hints can never disagree.</li>
-          <li><b>Honest speed.</b> Timed with <code>performance.now()</code>: words per minute is characters typed ÷ 5 per minute, and in code mode the indentation filled in after Enter, like an editor's auto-indent, doesn't count.</li>
-          <li><b>Feedback you can act on.</b> Mistakes are tracked per position and per character, so the end screen shows the keys that cost you the most.</li>
-          <li><b>Works on phones.</b> On-screen keyboards don't send reliable key events, so a hidden input catches their text, and input-method composition is ignored.</li>
-        </ol></div>
       </div>
     </article>
 
