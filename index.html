@@ -39,8 +39,6 @@
   --line: rgba(20, 27, 43, .18);
   --link: #1764c8;
   --shadow: 0 1px 2px rgba(20, 27, 43, .06), 0 6px 20px rgba(20, 27, 43, .06);
-  --code-bg: #1E222D;
-  --code-ink: #e8e8e4;
   --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   color-scheme: light;
 }
@@ -53,7 +51,6 @@
   --line: rgba(255, 255, 255, .22);
   --link: #3096F3;
   --shadow: none;
-  --code-bg: #0d0f14;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
@@ -96,45 +93,26 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
 /* ---------- projects ---------- */
 .project { padding: 0; overflow: hidden; }
 .project + .project { margin-top: 20px; }
-.project .body { padding: 18px 16px 20px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "shot" "sum" "stack" "arch" "dec" "code"; }
+.project .body { padding: 18px 16px 20px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "sum" "stack" "dec"; }
 .p-head { grid-area: head; }
-.project .shot { grid-area: shot; display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; background: #141416; border-radius: 10px; margin-top: 14px; }
 .p-sum { grid-area: sum; }
 .p-stack { grid-area: stack; }
-.p-arch { grid-area: arch; min-width: 0; }
 .p-dec { grid-area: dec; }
-.project pre { grid-area: code; }
 .p-head { display: flex; align-items: center; gap: 12px; }
 .p-head svg { width: 42px; height: 42px; flex: none; }
 .p-head h3 { font-size: 22px; font-weight: 700; line-height: 1.2; }
 .p-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 14px; color: var(--soft); margin-top: 2px; }
 .p-sum { margin-top: 12px; }
+.p-sum p + p { margin-top: 10px; }
 .label-sm { margin: 18px 0 8px; font-size: 12px; font-weight: 700; letter-spacing: .09em; text-transform: uppercase; color: var(--soft); }
 .tech { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
 .tech li { display: inline-flex; align-items: center; gap: 7px; background: var(--bg); border-radius: 99px; padding: 5px 12px 5px 6px; font-size: 14px; line-height: 1.2; }
 .tech svg { width: 22px; height: 22px; flex: none; }
 .also { margin-top: 10px; font-size: 14px; color: var(--soft); }
 
-.arch { position: relative; border: 1.5px dashed var(--line); border-radius: 14px; padding: 20px 12px 12px; margin-top: 14px; }
-.arch + .arch { margin-top: 22px; }
-.arch > .tag { position: absolute; top: -10px; left: 14px; background: var(--card); padding: 0 6px; font-size: 12px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--soft); }
-.node { background: var(--bg); border-radius: 10px; padding: 10px 12px; border-left: 4px solid var(--c, var(--link)); }
-.node b { display: block; font-weight: 600; font-size: 15px; line-height: 1.3; }
-.node > span { display: block; font-size: 13.5px; color: var(--soft); line-height: 1.4; margin-top: 2px; }
-.arrow { text-align: center; font-size: 13px; color: var(--soft); padding: 4px 8px; line-height: 1.3; }
-.arrow::before { content: "↓"; display: block; font-size: 17px; color: var(--ink); opacity: .5; line-height: 1.1; }
-.arrow.both::before { content: "↕"; }
-.split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
-@media (max-width: 480px) { .split { grid-template-columns: 1fr; } }
-.mods { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; list-style: none; padding: 0; }
-.mods li { font-size: 13px; background: var(--card); border-radius: 6px; padding: 3px 8px; }
 .decisions { margin-top: 8px; padding-left: 20px; display: grid; gap: 9px; }
 .decisions b { font-weight: 600; }
 .decisions code { font-family: var(--mono); font-size: .88em; }
-pre { margin: 14px 0 0; background: var(--code-bg); color: var(--code-ink); border-radius: 12px; padding: 14px 16px; overflow-x: auto; font: 400 12.5px/1.6 var(--mono); }
-pre .c { color: #8d93a3; }
-pre .s { color: #9ccc8f; }
-pre .k { color: #8fb8ff; }
 
 /* ---------- education ---------- */
 .edu { padding: 18px 16px 20px; }
@@ -214,8 +192,10 @@ footer { color: var(--soft); font-size: 14px; margin-top: 10px; }
             <div class="p-meta"><span>Web app · 2026</span><a href="https://oteri1337.github.io/clarity/statements.html">Live ↗</a><a href="https://github.com/oteri1337/clarity">Source ↗</a></div>
           </div>
         </div>
-        <img class="shot" src="assets/statements.jpg" alt="Clarity Statements: a drop zone for bank statement PDFs" width="1280" height="800" loading="lazy">
-        <p class="p-sum">Turns PDF bank statements from seven Nigerian banks into one searchable, tagged view of your money, with cash-flow charts. Part of <a href="https://oteri1337.github.io/clarity/">Clarity</a>, my privacy-first web apps: statements never leave the device.</p>
+        <div class="p-sum">
+          <p>Turns PDF bank statements from seven Nigerian banks (GTBank, Kuda, OPay, Moniepoint, ALAT, Chipper Cash and Barter) into one searchable, tagged view of your money, with cash-flow charts. Part of <a href="https://oteri1337.github.io/clarity/">Clarity</a>, my privacy-first web apps: statements never leave the device.</p>
+          <p>It runs entirely in the browser, with no server. pdf.js pulls out each page's text along with its x and y position, and the app rebuilds the table the PDF only draws by grouping that text into rows and columns. A parser for each bank and layout version turns the rows into transactions, stripping repeated headers, footers and page numbers and validating account numbers. Transactions repeated across overlapping statements are skipped in linear time using a fingerprint of their time, direction and balances. Everything is stored in IndexedDB and localStorage, with a JSON backup to export and restore.</p>
+        </div>
 
         <div class="p-stack"><p class="label-sm">Stack</p>
         <ul class="tech">
@@ -227,26 +207,6 @@ footer { color: var(--soft); font-size: 14px; margin-top: 10px; }
         <p class="also">Also uses IndexedDB and localStorage for storage, deployed by GitHub Actions.</p>
 
         </div>
-        <div class="p-arch"><p class="label-sm">Architecture</p>
-        <div class="arch" role="img" aria-label="Pipeline that runs entirely in the browser: PDF files, pdf.js text items, rows and columns, a parser per bank, a linear-time merge, then browser storage feeding search, tags and charts.">
-          <span class="tag">Browser only · no server</span>
-          <div class="node" style="--c:#E5252A"><b>PDF statements</b><span>Dropped in from GTBank, Kuda, OPay, Moniepoint, ALAT, Chipper Cash or Barter</span></div>
-          <div class="arrow">pdf.js extracts text</div>
-          <div class="node" style="--c:#F57C00"><b>Positioned text items</b><span>Loose pieces of text, each with an x and y position</span></div>
-          <div class="arrow">group by y within a tolerance, map x to columns</div>
-          <div class="node" style="--c:#FFB13B"><b>Rows and columns</b><span>The table the PDF only draws, rebuilt as rows of cells</span></div>
-          <div class="arrow">detect the bank and layout version</div>
-          <div class="node" style="--c:#5b4bd1"><b>One parser per bank</b><span>Strips repeated headers, footers and page numbers, handles column overflow and validates account numbers</span></div>
-          <div class="arrow">fingerprint: time, direction and balances</div>
-          <div class="node" style="--c:#0E9F6E"><b>Merge in O(n + m)</b><span>A set of known fingerprints skips transactions repeated across overlapping statements</span></div>
-          <div class="arrow">save</div>
-          <div class="split">
-            <div class="node" style="--c:#2F64B5"><b>IndexedDB and localStorage</b><span>Accounts, transactions, tags</span></div>
-            <div class="node" style="--c:#3096F3"><b>Search, tags, charts</b><span>Plus a JSON backup to export and restore</span></div>
-          </div>
-        </div>
-
-        </div>
         <div class="p-dec"><p class="label-sm">Design decisions</p>
         <ol class="decisions">
           <li><b>Rebuild the table instead of trusting text order.</b> PDFs draw tables; they don't store them. Grouping by position recovers rows and columns reliably across banks.</li>
@@ -254,18 +214,6 @@ footer { color: var(--soft); font-size: 14px; margin-top: 10px; }
           <li><b>Linear-time de-duplication.</b> Existing fingerprints are loaded once and each new row is checked in constant time, so re-importing overlapping statements costs O(n + m) instead of comparing every pair.</li>
           <li><b>No backend.</b> No accounts, nothing uploaded, no server to secure or pay for. A static site deployed to GitHub Pages by GitHub Actions, with no framework and no build step.</li>
         </ol></div>
-<pre><code><span class="c">// Condensed from statements.html</span>
-<span class="k">const</span> fpKey = (t) =&gt;
-  <span class="s">`${t.created_at}|${t.transfer_type}|${t.balance_after}|${t.balance_before}`</span>;
-
-<span class="k">const</span> seen = <span class="k">new</span> Set();
-<span class="k">for</span> (<span class="k">const</span> t <span class="k">of</span> existing) seen.add(fpKey(t)); <span class="c">// O(m)</span>
-<span class="k">for</span> (<span class="k">const</span> r <span class="k">of</span> rows) {                        <span class="c">// O(n)</span>
-  <span class="k">const</span> k = fpKey(r);
-  <span class="k">if</span> (seen.has(k)) { skipped++; <span class="k">continue</span>; }
-  seen.add(k);
-  fresh.push(r);
-}</code></pre>
       </div>
     </article>
 
@@ -279,7 +227,10 @@ footer { color: var(--soft); font-size: 14px; margin-top: 10px; }
             <div class="p-meta"><span>Marketplace · Nov 2026 to present</span><span>In development, no public link yet</span></div>
           </div>
         </div>
-        <p class="p-sum">A two-sided marketplace connecting customers with independent washers and laundry businesses, for on-site washing or pickup and delivery. Customer, provider and admin dashboards, a CMS-driven public website, and payments held in escrow until the customer confirms. About 16,000 lines across 28 tables.</p>
+        <div class="p-sum">
+          <p>A two-sided marketplace connecting customers with independent washers and laundry businesses, for on-site washing or pickup and delivery, with payments held in escrow until the customer confirms. About 16,000 lines across 28 tables.</p>
+          <p>A React 19 single-page app serves the customer, provider and admin dashboards, and a CMS-driven Twig site serves the public pages. Both talk to a Slim 4 REST API in PHP 8.2, where each role's routes sit behind their own middleware for sessions, CSRF tokens and rate limits. Controllers call domain services for the order flow, pricing, payments, the settlement and wallet ledger, disputes, rewards and notifications, which use Eloquent over MySQL with Phinx migrations. Paystack and Flutterwave sit behind one payment gateway interface, and a cron job runs every minute under a file lock to re-check pending payments, expire unpaid orders, auto-confirm deliveries and send queued emails.</p>
+        </div>
 
         <div class="p-stack"><p class="label-sm">Stack</p>
         <ul class="tech">
@@ -294,34 +245,6 @@ footer { color: var(--soft); font-size: 14px; margin-top: 10px; }
         <p class="also">Also uses the Paystack and Flutterwave APIs, libsodium, PHPMailer and cron.</p>
 
         </div>
-        <div class="p-arch"><p class="label-sm">Architecture</p>
-        <div class="arch" role="img" aria-label="Clients: a React single-page app for dashboards and a Twig public site. Both talk to a Slim 4 REST API, which calls domain services backed by MySQL. Payment gateways and a cron job sit alongside.">
-          <span class="tag">Clients</span>
-          <div class="split">
-            <div class="node" style="--c:#149ECA"><b>React 19 app</b><span>Customer, provider and admin dashboards · react-router 7 · webpack 5</span></div>
-            <div class="node" style="--c:#8DC73F"><b>Twig public site</b><span>Server-rendered pages driven by a CMS</span></div>
-          </div>
-        </div>
-        <div class="arrow">JSON over HTTPS · sessions · CSRF tokens · rate limits</div>
-        <div class="arch">
-          <span class="tag">Server · PHP 8.2</span>
-          <div class="node" style="--c:#74A045"><b>Slim 4 REST API</b><span>Route groups for public, auth, customer, provider, admin and payments, each behind its own middleware</span></div>
-          <div class="arrow">controllers call services</div>
-          <div class="node" style="--c:#777BB4"><b>Domain services</b>
-            <ul class="mods">
-              <li>Order flow (state machine)</li><li>Pricing</li><li>Payments</li><li>Settlement and wallet ledger</li><li>Disputes</li><li>Rewards</li><li>Notifier and email outbox</li><li>Audit log</li><li>Rate limiter</li><li>Encrypted secrets</li>
-            </ul>
-          </div>
-          <div class="arrow">Eloquent</div>
-          <div class="node" style="--c:#E48E00"><b>MySQL</b><span>28 tables, Phinx migrations, transactions and row locks</span></div>
-        </div>
-        <div class="arrow both">payments service ↔ gateways · cron runs the scheduler</div>
-        <div class="split">
-          <div class="node" style="--c:#0BA4DB"><b>Paystack and Flutterwave</b><span>One PaymentGateway interface, plus a simulated gateway for development. Payments confirmed by redirect and by signature-verified webhook.</span></div>
-          <div class="node" style="--c:#3D5AFE"><b>cron, every minute</b><span>Re-checks pending payments, expires unpaid orders, auto-confirms delivered orders, alerts admins and sends queued emails. A file lock stops overlapping runs.</span></div>
-        </div>
-
-        </div>
         <div class="p-dec"><p class="label-sm">Design decisions</p>
         <ol class="decisions">
           <li><b>Payments that can't be counted twice.</b> A payment can arrive by redirect and by webhook. Processing is idempotent and row-locked, and the amount and currency must match exactly.</li>
@@ -330,16 +253,6 @@ footer { color: var(--soft); font-size: 14px; margin-top: 10px; }
           <li><b>Pricing that follows the laundry.</b> When items are weighed, the order is re-priced: overpayments are refunded automatically, and the job waits until any balance due is paid.</li>
           <li><b>Security by default.</b> CSRF protection, rate limiting, gateway credentials encrypted with libsodium, an audit log for money and security events, and customer contact details shown only to the provider who needs them.</li>
         </ol></div>
-<pre><code><span class="c">// Condensed from OrderService::accept()</span>
-<span class="c">// Atomic claim: only one provider can move the order out of awaiting_acceptance.</span>
-$claimed = Order::where(<span class="s">'id'</span>, $order-&gt;id)
-    -&gt;where(<span class="s">'status'</span>, <span class="s">'awaiting_acceptance'</span>)
-    -&gt;whereNull(<span class="s">'provider_id'</span>)
-    -&gt;update([<span class="s">'provider_id'</span> =&gt; $provider-&gt;id, <span class="s">'status'</span> =&gt; <span class="s">'provider_assigned'</span>]);
-
-<span class="k">if</span> ($claimed !== <span class="s">1</span>) {
-    <span class="k">throw</span> HttpException::conflict(<span class="s">'This job has just been accepted by someone else.'</span>);
-}</code></pre>
       </div>
     </article>
 
@@ -353,8 +266,10 @@ $claimed = Order::where(<span class="s">'id'</span>, $order-&gt;id)
             <div class="p-meta"><span>Web app · 2026</span><a href="https://oteri1337.github.io/clarity/typing.html">Live ↗</a><a href="https://github.com/oteri1337/clarity">Source ↗</a></div>
           </div>
         </div>
-        <img class="shot" src="assets/typing.jpg" alt="Clarity Typing: an on-screen keyboard highlighting which finger to use, above a practice passage" width="1280" height="800" loading="lazy">
-        <p class="p-sum">A touch-typing trainer with live speed and accuracy, an on-screen keyboard that shows which finger to use, your own practice text, and code practice in HTML, JavaScript, CSS and Rust.</p>
+        <div class="p-sum">
+          <p>A touch-typing trainer with live speed and accuracy, an on-screen keyboard that shows which finger to use, your own practice text, and code practice in HTML, JavaScript, CSS and Rust.</p>
+          <p>It runs entirely in the browser. One table of keys, holding each key's position, width and finger, draws the SVG keyboard and drives the finger hints, and a reverse map gives each character's key and whether it needs Shift. Keystrokes come from physical keyboards and, through a hidden input, from phone keyboards. The typing engine marks each character done, fixed or missed and counts misses per character, which feed the speed, accuracy and weakest-keys results. Key sounds and music come from Web Audio, and settings and best speeds are saved in localStorage.</p>
+        </div>
 
         <div class="p-stack"><p class="label-sm">Stack</p>
         <ul class="tech">
@@ -363,25 +278,6 @@ $claimed = Order::where(<span class="s">'id'</span>, $order-&gt;id)
           <li><svg aria-hidden="true"><use href="#i-css"/></svg>CSS</li>
         </ul>
         <p class="also">Also uses SVG, the Web Audio API and localStorage, deployed by GitHub Actions.</p>
-
-        </div>
-        <div class="p-arch"><p class="label-sm">Architecture</p>
-        <div class="arch" role="img" aria-label="A key table drives both the SVG keyboard and the finger hints. Keyboard and phone input feed a typing engine, which produces stats and sounds, and saves settings and best speed to localStorage.">
-          <span class="tag">Browser only · no server</span>
-          <div class="node" style="--c:#FFB13B"><b>Key table</b><span>Every key's code, position, width and finger, plus a reverse map from each character to its key and Shift</span></div>
-          <div class="arrow">drawn from the same data</div>
-          <div class="split">
-            <div class="node" style="--c:#0E9F6E"><b>SVG keyboard</b><span>Highlights the next key and finger; Shift goes on the opposite hand</span></div>
-            <div class="node" style="--c:#3096F3"><b>Input</b><span>keydown for physical keyboards, a hidden input for phone keyboards</span></div>
-          </div>
-          <div class="arrow">each character</div>
-          <div class="node" style="--c:#5b4bd1"><b>Typing engine</b><span>Compares each key with the expected character, marks it done, fixed or missed, and counts misses per character</span></div>
-          <div class="arrow">results</div>
-          <div class="split">
-            <div class="node" style="--c:#E0245E"><b>Stats and sound</b><span>Speed, accuracy and weakest keys; key sounds and music from Web Audio</span></div>
-            <div class="node" style="--c:#607D8B"><b>localStorage</b><span>Settings and best speed</span></div>
-          </div>
-        </div>
 
         </div>
         <div class="p-dec"><p class="label-sm">Design decisions</p>
@@ -404,7 +300,10 @@ $claimed = Order::where(<span class="s">'id'</span>, $order-&gt;id)
             <div class="p-meta"><span>Blog · 2016 to 2019</span><a href="https://fupreblog.blogspot.com/">Live ↗</a></div>
           </div>
         </div>
-        <p class="p-sum">The blog I founded and ran for students of the Federal University of Petroleum Resources, written by students: admissions guides, departmental syllabuses, GPA guides and campus news. It's where I taught myself web development.</p>
+        <div class="p-sum">
+          <p>The blog I founded and ran for students of the Federal University of Petroleum Resources, written by students: admissions guides, departmental syllabuses, GPA guides and campus news. It's where I taught myself web development.</p>
+          <p>Blogger hosts it and handles the posts and categories. I shaped the site with my own HTML, CSS and JavaScript, brought readers in from Google with SEO, and monetised the traffic with Google AdSense.</p>
+        </div>
 
         <div class="p-stack"><p class="label-sm">Stack</p>
         <ul class="tech">
@@ -415,20 +314,6 @@ $claimed = Order::where(<span class="s">'id'</span>, $order-&gt;id)
         </ul>
         <p class="also">Also uses SEO and Google AdSense.</p>
 
-        </div>
-        <div class="p-arch"><p class="label-sm">Architecture</p>
-        <div class="arch" role="img" aria-label="Blogger hosts the posts, my HTML, CSS and JavaScript shape the site, SEO brings in readers from search, and Google AdSense monetises the traffic.">
-          <span class="tag">Hosted on Blogger</span>
-          <div class="split">
-            <div class="node" style="--c:#FF5722"><b>Blogger</b><span>Hosting, posts and categories</span></div>
-            <div class="node" style="--c:#E44D26"><b>My HTML, CSS and JavaScript</b><span>Shaping and improving the site</span></div>
-          </div>
-          <div class="arrow">readers arrive from search</div>
-          <div class="split">
-            <div class="node" style="--c:#34A853"><b>SEO</b><span>So students find the guides on Google</span></div>
-            <div class="node" style="--c:#FBBC04"><b>Google AdSense</b><span>Monetising the traffic</span></div>
-          </div>
-        </div>
         </div>
       </div>
     </article>
