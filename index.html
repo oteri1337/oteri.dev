@@ -98,8 +98,10 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
 .p-sum { grid-area: sum; }
 .p-stack { grid-area: stack; }
 .p-dec { grid-area: dec; }
-.p-head { display: flex; align-items: center; gap: 12px; }
-.p-head svg { width: 42px; height: 42px; flex: none; }
+.p-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.p-head .tech { margin-left: auto; justify-content: flex-end; }
+@media (max-width: 760px) { .p-head .tech { margin-left: 0; width: 100%; justify-content: flex-start; } }
+.p-head > svg { width: 42px; height: 42px; flex: none; }
 .p-head h3 { font-size: 22px; font-weight: 700; line-height: 1.2; }
 .p-meta { display: flex; flex-wrap: wrap; gap: 2px 12px; font-size: 14px; color: var(--soft); margin-top: 2px; }
 .p-sum { margin-top: 12px; }
@@ -109,6 +111,7 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
 .tech li { display: inline-flex; align-items: center; gap: 7px; background: var(--bg); border-radius: 99px; padding: 5px 12px 5px 6px; font-size: 14px; line-height: 1.2; }
 .tech svg { width: 22px; height: 22px; flex: none; }
 .also { margin-top: 10px; font-size: 14px; color: var(--soft); }
+.p-stack .also { margin-top: 12px; }
 
 .decisions { margin-top: 8px; padding-left: 20px; display: grid; gap: 9px; }
 .decisions b { font-weight: 600; }
@@ -187,21 +190,20 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
             <h3 id="statements-h">Statements</h3>
             <div class="p-meta"><span>Web app · 2026</span><a href="https://oteri1337.github.io/clarity/statements.html">Live ↗</a><a href="https://github.com/oteri1337/clarity">Source ↗</a></div>
           </div>
+          <ul class="tech">
+            <li><svg aria-hidden="true"><use href="#i-js"/></svg>JavaScript</li>
+            <li><svg aria-hidden="true"><use href="#i-pdf"/></svg>pdf.js</li>
+            <li><svg aria-hidden="true"><use href="#i-html"/></svg>HTML</li>
+            <li><svg aria-hidden="true"><use href="#i-css"/></svg>CSS</li>
+          </ul>
         </div>
         <div class="p-sum">
           <p>Turns PDF bank statements from seven Nigerian banks (GTBank, Kuda, OPay, Moniepoint, ALAT, Chipper Cash and Barter) into one searchable, tagged view of your money, with cash-flow charts. Part of <a href="https://oteri1337.github.io/clarity/">Clarity</a>, my privacy-first web apps: statements never leave the device.</p>
           <p>It runs entirely in the browser, with no server. pdf.js pulls out each page's text along with its x and y position, and the app rebuilds the table the PDF only draws by grouping that text into rows and columns. A parser for each bank and layout version turns the rows into transactions, stripping repeated headers, footers and page numbers and validating account numbers. Transactions repeated across overlapping statements are skipped in linear time using a fingerprint of their time, direction and balances. Everything is stored in IndexedDB and localStorage, with a JSON backup to export and restore.</p>
         </div>
 
-        <div class="p-stack"><p class="label-sm">Stack</p>
-        <ul class="tech">
-          <li><svg aria-hidden="true"><use href="#i-js"/></svg>JavaScript</li>
-          <li><svg aria-hidden="true"><use href="#i-pdf"/></svg>pdf.js</li>
-          <li><svg aria-hidden="true"><use href="#i-html"/></svg>HTML</li>
-          <li><svg aria-hidden="true"><use href="#i-css"/></svg>CSS</li>
-        </ul>
+        <div class="p-stack">
         <p class="also">Also uses IndexedDB and localStorage for storage, deployed by GitHub Actions.</p>
-
         </div>
         <div class="p-dec"><p class="label-sm">Design decisions</p>
         <ol class="decisions">
@@ -222,24 +224,23 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
             <h3 id="washer-h">Washer</h3>
             <div class="p-meta"><span>Marketplace · Nov 2026 to present</span><span>In development, no public link yet</span></div>
           </div>
+          <ul class="tech">
+            <li><svg aria-hidden="true"><use href="#i-php"/></svg>PHP 8.2</li>
+            <li><svg aria-hidden="true"><use href="#i-slim"/></svg>Slim 4</li>
+            <li><svg aria-hidden="true"><use href="#i-eloquent"/></svg>Eloquent</li>
+            <li><svg aria-hidden="true"><use href="#i-twig"/></svg>Twig</li>
+            <li><svg aria-hidden="true"><use href="#i-sql"/></svg>MySQL</li>
+            <li><svg aria-hidden="true"><use href="#i-react"/></svg>React 19</li>
+            <li><svg aria-hidden="true"><use href="#i-webpack"/></svg>webpack</li>
+          </ul>
         </div>
         <div class="p-sum">
           <p>A two-sided marketplace connecting customers with independent washers and laundry businesses, for on-site washing or pickup and delivery, with payments held in escrow until the customer confirms. About 16,000 lines across 28 tables.</p>
           <p>A React 19 single-page app serves the customer, provider and admin dashboards, and a CMS-driven Twig site serves the public pages. Both talk to a Slim 4 REST API in PHP 8.2, where each role's routes sit behind their own middleware for sessions, CSRF tokens and rate limits. Controllers call domain services for the order flow, pricing, payments, the settlement and wallet ledger, disputes, rewards and notifications, which use Eloquent over MySQL with Phinx migrations. Paystack and Flutterwave sit behind one payment gateway interface, and a cron job runs every minute under a file lock to re-check pending payments, expire unpaid orders, auto-confirm deliveries and send queued emails.</p>
         </div>
 
-        <div class="p-stack"><p class="label-sm">Stack</p>
-        <ul class="tech">
-          <li><svg aria-hidden="true"><use href="#i-php"/></svg>PHP 8.2</li>
-          <li><svg aria-hidden="true"><use href="#i-slim"/></svg>Slim 4</li>
-          <li><svg aria-hidden="true"><use href="#i-eloquent"/></svg>Eloquent</li>
-          <li><svg aria-hidden="true"><use href="#i-twig"/></svg>Twig</li>
-          <li><svg aria-hidden="true"><use href="#i-sql"/></svg>MySQL</li>
-          <li><svg aria-hidden="true"><use href="#i-react"/></svg>React 19</li>
-          <li><svg aria-hidden="true"><use href="#i-webpack"/></svg>webpack</li>
-        </ul>
+        <div class="p-stack">
         <p class="also">Also uses the Paystack and Flutterwave APIs, libsodium, PHPMailer and cron.</p>
-
         </div>
         <div class="p-dec"><p class="label-sm">Design decisions</p>
         <ol class="decisions">
@@ -261,20 +262,19 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
             <h3 id="typing-h">Typing</h3>
             <div class="p-meta"><span>Web app · 2026</span><a href="https://oteri1337.github.io/clarity/typing.html">Live ↗</a><a href="https://github.com/oteri1337/clarity">Source ↗</a></div>
           </div>
+          <ul class="tech">
+            <li><svg aria-hidden="true"><use href="#i-js"/></svg>JavaScript</li>
+            <li><svg aria-hidden="true"><use href="#i-html"/></svg>HTML</li>
+            <li><svg aria-hidden="true"><use href="#i-css"/></svg>CSS</li>
+          </ul>
         </div>
         <div class="p-sum">
           <p>A touch-typing trainer with live speed and accuracy, an on-screen keyboard that shows which finger to use, your own practice text, and code practice in HTML, JavaScript, CSS and Rust.</p>
           <p>It runs entirely in the browser. One table of keys, holding each key's position, width and finger, draws the SVG keyboard and drives the finger hints, and a reverse map gives each character's key and whether it needs Shift. Keystrokes come from physical keyboards and, through a hidden input, from phone keyboards. The typing engine marks each character done, fixed or missed and counts misses per character, which feed the speed, accuracy and weakest-keys results. Key sounds and music come from Web Audio, and settings and best speeds are saved in localStorage.</p>
         </div>
 
-        <div class="p-stack"><p class="label-sm">Stack</p>
-        <ul class="tech">
-          <li><svg aria-hidden="true"><use href="#i-js"/></svg>JavaScript</li>
-          <li><svg aria-hidden="true"><use href="#i-html"/></svg>HTML</li>
-          <li><svg aria-hidden="true"><use href="#i-css"/></svg>CSS</li>
-        </ul>
+        <div class="p-stack">
         <p class="also">Also uses SVG, the Web Audio API and localStorage, deployed by GitHub Actions.</p>
-
         </div>
         <div class="p-dec"><p class="label-sm">Design decisions</p>
         <ol class="decisions">
@@ -295,19 +295,19 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
             <h3 id="fupreblog-h">Fupreblog</h3>
             <div class="p-meta"><span>Blog · 2016 to 2019</span><a href="https://fupreblog.blogspot.com/">Live ↗</a></div>
           </div>
+          <ul class="tech">
+            <li><svg aria-hidden="true"><use href="#i-blogger"/></svg>Blogger</li>
+            <li><svg aria-hidden="true"><use href="#i-html"/></svg>HTML</li>
+            <li><svg aria-hidden="true"><use href="#i-css"/></svg>CSS</li>
+            <li><svg aria-hidden="true"><use href="#i-js"/></svg>JavaScript</li>
+          </ul>
         </div>
         <div class="p-sum">
           <p>The blog I founded and ran for students of the Federal University of Petroleum Resources, written by students: admissions guides, departmental syllabuses, GPA guides and campus news. It's where I taught myself web development.</p>
           <p>Blogger hosts it and handles the posts and categories. I shaped the site with my own HTML, CSS and JavaScript, brought readers in from Google with SEO, and monetised the traffic with Google AdSense.</p>
         </div>
 
-        <div class="p-stack"><p class="label-sm">Stack</p>
-        <ul class="tech">
-          <li><svg aria-hidden="true"><use href="#i-blogger"/></svg>Blogger</li>
-          <li><svg aria-hidden="true"><use href="#i-html"/></svg>HTML</li>
-          <li><svg aria-hidden="true"><use href="#i-css"/></svg>CSS</li>
-          <li><svg aria-hidden="true"><use href="#i-js"/></svg>JavaScript</li>
-        </ul>
+        <div class="p-stack">
         <p class="also">Also uses SEO and Google AdSense.</p>
 
         </div>
