@@ -1,6 +1,6 @@
 # Oteri Avwunudiogba · Software Engineer
 
-My technical profile for engineering teams. It shows my projects and their architecture (stack, architecture and design decisions), then how to contact me.
+My technical profile for engineering teams. It shows my projects (what each one is, how it's built, its stack and design decisions) and my education.
 
 Live at **https://oteri1337.github.io/engineering/**
 
