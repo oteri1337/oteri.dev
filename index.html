@@ -145,6 +145,17 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
 .lb-prev { left: 16px; }
 .lb-next { right: 16px; }
 @media (max-width: 600px) { .lb-prev, .lb-next { display: none; } }
+.lightbox.landscape .lb-deck { --sw-w: min(calc(100vw - 160px), calc((100dvh - 150px) * 1440 / 900)); aspect-ratio: 1440 / 900; }
+.lightbox.landscape .sw-card { border-radius: 10px; }
+@media (max-width: 600px) { .lightbox.landscape .lb-deck { --sw-w: calc(100vw - 32px); } }
+.lb-views { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(255, 255, 255, .1); }
+.lb-views[hidden] { display: none; }
+.lb-views button { display: inline-flex; align-items: center; gap: 7px; border: 0; border-radius: 999px; padding: 8px 14px; background: transparent;
+  color: rgba(255, 255, 255, .75); font-family: inherit; font-size: 13px; font-weight: 500; line-height: 1; cursor: pointer; }
+.lb-views button:hover { color: #fff; }
+.lb-views button[aria-pressed="true"] { background: rgba(255, 255, 255, .94); color: #0b0f17; }
+.lb-views svg { width: 15px; height: 15px; display: block; }
+@media (max-width: 480px) { .lb-views span { display: none; } .lb-views button { padding: 8px 12px; } }
 
 .p-sum code { font-family: var(--mono); font-size: .88em; }
 
@@ -174,7 +185,6 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
   <symbol id="i-images" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></g></symbol>
   <symbol id="i-cap" viewBox="0 0 32 32"><path d="M8 15.5v6c0 2.2 3.6 4 8 4s8-1.8 8-4v-6l-8 4z" fill="#5B7DB8"/><path d="M1.5 12 16 5l14.5 7L16 19z" fill="#3E5C8A"/><path d="M27.5 13.5v8" stroke="#F2B233" stroke-width="2" stroke-linecap="round"/><circle cx="27.5" cy="22.5" r="1.6" fill="#F2B233"/></symbol>
   <!-- project icons -->
-  <symbol id="p-washer" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2496ED"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"><rect x="7.5" y="5.5" width="17" height="21" rx="3"/><circle cx="16" cy="17" r="5"/><path d="M11 9.5h.01M14 9.5h4"/><path d="M13 17.5c1 .9 2 .9 3 0s2-.9 3 0"/></g></symbol>
   <!-- tech icons -->
   <symbol id="i-node" viewBox="0 0 32 32"><path d="M16 2.5 28 9.3v13.4L16 29.5 4 22.7V9.3z" fill="#5FA04E"/><path d="M16 7.5 23.6 12v8L16 24.5 8.4 20v-8z" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/></symbol>
   <symbol id="i-git" viewBox="0 0 32 32"><rect x="5.5" y="5.5" width="21" height="21" rx="4" transform="rotate(45 16 16)" fill="#F05032"/><path d="M12.3 10.6l4.2 4.2v6.4M16.5 14.8l3.9 3.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><g fill="#fff"><circle cx="16.5" cy="21.6" r="2.1"/><circle cx="20.6" cy="18.9" r="2.1"/><circle cx="12.3" cy="10.6" r="2.1"/></g></symbol>
@@ -257,6 +267,14 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
       <figure class="lb-shot"><img src="assets/traderfx/5-receive.jpg" alt="TraderFX app screenshot. Receive: address and QR code" width="750" height="1622"><figcaption>Receive: address and QR code</figcaption></figure>
       <figure class="lb-shot"><img src="assets/traderfx/6-send.jpg" alt="TraderFX app screenshot. Send Bitcoin, confirmed with your password" width="750" height="1622"><figcaption>Send Bitcoin, confirmed with your password</figcaption></figure>
       </template>
+      <template id="shots-traderfx-desktop">
+      <figure class="lb-shot"><img src="assets/desk/traderfx/1-home.jpg" alt="TraderFX desktop screenshot. Home: sell your coins for naira" width="1440" height="900"><figcaption>Home: sell your coins for naira</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/desk/traderfx/2-buy.jpg" alt="TraderFX desktop screenshot. Buy crypto at the day&rsquo;s rates" width="1440" height="900"><figcaption>Buy crypto at the day&rsquo;s rates</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/desk/traderfx/3-wallet.jpg" alt="TraderFX desktop screenshot. Wallet: naira and crypto balances" width="1440" height="900"><figcaption>Wallet: naira and crypto balances</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/desk/traderfx/4-addresses.jpg" alt="TraderFX desktop screenshot. Labelled Bitcoin receiving addresses" width="1440" height="900"><figcaption>Labelled Bitcoin receiving addresses</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/desk/traderfx/5-receive.jpg" alt="TraderFX desktop screenshot. Receive: address and QR code" width="1440" height="900"><figcaption>Receive: address and QR code</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/desk/traderfx/6-send.jpg" alt="TraderFX desktop screenshot. Send Bitcoin, confirmed with your password" width="1440" height="900"><figcaption>Send Bitcoin, confirmed with your password</figcaption></figure>
+      </template>
     </article>
 
     <article class="card project" aria-labelledby="ehub-h">
@@ -301,7 +319,7 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
     <article class="card project" aria-labelledby="washer-h">
       <div class="body">
         <div class="p-head">
-          <svg aria-hidden="true"><use href="#p-washer"/></svg>
+          <img src="assets/washer-logo.png" alt="" width="42" height="42">
           <div>
             <h3 id="washer-h">Washer</h3>
             <div class="p-meta"><span>Laundry App · 2026</span></div>
@@ -334,6 +352,14 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
       <figure class="lb-shot"><img src="assets/washer/5-washer.jpg" alt="Washer app screenshot. A Washer&rsquo;s home: availability and balances" width="750" height="1622"><figcaption>A Washer&rsquo;s home: availability and balances</figcaption></figure>
       <figure class="lb-shot"><img src="assets/washer/6-reports.jpg" alt="Washer app screenshot. Admin reports: payments, commission and money held" width="750" height="1622"><figcaption>Admin reports: payments, commission and money held</figcaption></figure>
       </template>
+      <template id="shots-washer-desktop">
+      <figure class="lb-shot"><img src="assets/desk/washer/1-home.jpg" alt="Washer desktop screenshot. Home: book a hand wash" width="1440" height="900"><figcaption>Home: book a hand wash</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/desk/washer/2-pricing.jpg" alt="Washer desktop screenshot. Pricing per piece or by weight" width="1440" height="900"><figcaption>Pricing per piece or by weight</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/desk/washer/3-customer.jpg" alt="Washer desktop screenshot. Customer home: bookings and rewards" width="1440" height="900"><figcaption>Customer home: bookings and rewards</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/desk/washer/4-booking.jpg" alt="Washer desktop screenshot. Booking a pickup, priced as you add items" width="1440" height="900"><figcaption>Booking a pickup, priced as you add items</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/desk/washer/5-washer.jpg" alt="Washer desktop screenshot. A Washer&rsquo;s home: availability and balances" width="1440" height="900"><figcaption>A Washer&rsquo;s home: availability and balances</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/desk/washer/6-reports.jpg" alt="Washer desktop screenshot. Admin reports: payments, commission and money held" width="1440" height="900"><figcaption>Admin reports: payments, commission and money held</figcaption></figure>
+      </template>
     </article>
 
 
@@ -361,9 +387,23 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
         </div>
 
         <div class="p-stack">
-        <div class="p-meta p-foot"><a class="p-link" href="https://oteri1337.github.io/clarity/statements.html" aria-label="Live site" title="https://oteri1337.github.io/clarity/statements.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"/></svg></a><a class="p-link" href="https://github.com/oteri1337/clarity" aria-label="Source code on GitHub" title="https://github.com/oteri1337/clarity" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg></a></div>
+        <div class="p-meta p-foot"><a class="p-link" href="https://oteri1337.github.io/clarity/statements.html" aria-label="Live site" title="https://oteri1337.github.io/clarity/statements.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"/></svg></a><a class="p-link" href="https://github.com/oteri1337/clarity" aria-label="Source code on GitHub" title="https://github.com/oteri1337/clarity" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg></a><button type="button" class="p-link" data-shots="uniflows" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></div>
         </div>
       </div>
+      <template id="shots-uniflows">
+      <figure class="lb-shot"><img src="assets/uniflows/1-overview.jpg" alt="Uniflows app screenshot. Overview: every bank, every year (amounts hidden)" width="750" height="1622"><figcaption>Overview: every bank, every year (amounts hidden)</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/uniflows/2-cashflow.jpg" alt="Uniflows app screenshot. Money in by month, stacked by bank" width="750" height="1622"><figcaption>Money in by month, stacked by bank</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/uniflows/3-banks.jpg" alt="Uniflows app screenshot. One account per bank, merged from every statement" width="750" height="1622"><figcaption>One account per bank, merged from every statement</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/uniflows/4-transfers.jpg" alt="Uniflows app screenshot. Every transfer in one searchable list (surnames blurred)" width="750" height="1622"><figcaption>Every transfer in one searchable list (surnames blurred)</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/uniflows/5-label.jpg" alt="Uniflows app screenshot. Label who you pay and who pays you" width="750" height="1622"><figcaption>Label who you pay and who pays you</figcaption></figure>
+      </template>
+      <template id="shots-uniflows-desktop">
+      <figure class="lb-shot"><img src="assets/desk/uniflows/1-overview.jpg" alt="Uniflows desktop screenshot. Overview: every bank, every year (amounts hidden)" width="1440" height="900"><figcaption>Overview: every bank, every year (amounts hidden)</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/desk/uniflows/2-cashflow.jpg" alt="Uniflows desktop screenshot. Money in by month, stacked by bank" width="1440" height="900"><figcaption>Money in by month, stacked by bank</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/desk/uniflows/3-banks.jpg" alt="Uniflows desktop screenshot. One account per bank, merged from every statement" width="1440" height="900"><figcaption>One account per bank, merged from every statement</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/desk/uniflows/4-transfers.jpg" alt="Uniflows desktop screenshot. Every transfer in one searchable list (surnames blurred)" width="1440" height="900"><figcaption>Every transfer in one searchable list (surnames blurred)</figcaption></figure>
+      <figure class="lb-shot"><img src="assets/desk/uniflows/5-label.jpg" alt="Uniflows desktop screenshot. Label who you pay and who pays you" width="1440" height="900"><figcaption>Label who you pay and who pays you</figcaption></figure>
+      </template>
     </article>
 
     <article class="card project" aria-labelledby="typing-h">
@@ -429,6 +469,10 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
 <dialog class="lightbox" id="lightbox" aria-labelledby="lb-title">
   <div class="lb-bar">
     <div><span class="lb-title" id="lb-title"></span><span class="lb-count" id="lb-count"></span></div>
+    <div class="lb-views" id="lb-views" role="group" aria-label="Screenshots" hidden>
+      <button type="button" data-set="mobile" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg><span>Mobile</span></button>
+      <button type="button" data-set="desktop" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="4" width="19" height="12.5" rx="2"/><path d="M8.5 20.5h7M12 16.5v4"/></svg><span>Desktop</span></button>
+    </div>
     <button type="button" class="lb-btn" id="lb-close" aria-label="Close">&times;</button>
   </div>
   <div class="sw-deck lb-deck" id="lb-deck"></div>
@@ -576,8 +620,21 @@ const deckEl = document.getElementById('lb-deck');
 const caption = document.getElementById('lb-caption');
 const count = document.getElementById('lb-count');
 let deck = null;
-document.querySelectorAll('[data-shots]').forEach((b) => b.addEventListener('click', () => {
-  const figs = [...document.getElementById('shots-' + b.dataset.shots).content.querySelectorAll('figure')];
+// Phone and desktop sets: <template id="shots-x"> and <template id="shots-x-desktop">,
+// with a switch when a project has both. The choice carries over between projects.
+let shotSet = matchMedia('(min-width: 760px)').matches ? 'desktop' : 'mobile';
+let current = null;
+const views = document.getElementById('lb-views');
+function showShots(set) {
+  const mob = document.getElementById('shots-' + current);
+  const desk = document.getElementById('shots-' + current + '-desktop');
+  const both = Boolean(mob && desk);
+  if (!both) set = mob ? 'mobile' : 'desktop';
+  if (deck) { deck.destroy(); deck = null; }
+  lb.classList.toggle('landscape', set === 'desktop');
+  views.hidden = !both;
+  views.querySelectorAll('button').forEach((v) => v.setAttribute('aria-pressed', String(v.dataset.set === set)));
+  const figs = [...(set === 'desktop' ? desk : mob).content.querySelectorAll('figure')];
   const cards = figs.map((f) => {
     const card = document.createElement('div');
     const img = f.querySelector('img').cloneNode();
@@ -586,12 +643,21 @@ document.querySelectorAll('[data-shots]').forEach((b) => b.addEventListener('cli
     card.dataset.caption = f.querySelector('figcaption').textContent;
     return card;
   });
-  document.getElementById('lb-title').textContent = b.closest('.project').querySelector('h3').textContent;
-  lb.showModal();
   deck = makeDeck(deckEl, cards, (i, card) => {
     count.textContent = (i + 1) + ' / ' + cards.length;
     caption.textContent = card.dataset.caption;
   });
+}
+document.querySelectorAll('[data-shots]').forEach((b) => b.addEventListener('click', () => {
+  current = b.dataset.shots;
+  document.getElementById('lb-title').textContent = b.closest('.project').querySelector('h3').textContent;
+  lb.showModal();
+  showShots(shotSet);
+}));
+views.querySelectorAll('button').forEach((v) => v.addEventListener('click', () => {
+  if (v.getAttribute('aria-pressed') === 'true') return;
+  shotSet = v.dataset.set;
+  showShots(shotSet);
 }));
 document.getElementById('lb-prev').addEventListener('click', () => deck && deck.prev());
 document.getElementById('lb-next').addEventListener('click', () => deck && deck.next());
