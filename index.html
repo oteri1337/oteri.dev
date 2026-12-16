@@ -224,7 +224,7 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
             <div class="p-meta"><span>In development, no public link yet</span></div>
           </div>
           <ul class="tech">
-            <li><svg aria-hidden="true"><use href="#i-php"/></svg>PHP 8.2</li>
+            <li><svg aria-hidden="true"><use href="#i-php"/></svg>PHP</li>
             <li><svg aria-hidden="true"><use href="#i-slim"/></svg>Slim 4</li>
             <li><svg aria-hidden="true"><use href="#i-eloquent"/></svg>Eloquent</li>
             <li><svg aria-hidden="true"><use href="#i-sql"/></svg>MySQL</li>
@@ -234,7 +234,7 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
         </div>
         <div class="p-sum">
           <p>A two-sided marketplace connecting customers with independent washers and laundry businesses, for on-site washing or pickup and delivery, with payments held in escrow until the customer confirms. About 16,000 lines across 28 tables.</p>
-          <p>A React 19 single-page app serves the customer, provider and admin dashboards, and a CMS-driven Twig site serves the public pages. Both talk to a Slim 4 REST API in PHP 8.2, where each role's routes sit behind their own middleware for sessions, CSRF tokens and rate limits. Controllers call domain services for the order flow, pricing, payments, the settlement and wallet ledger, disputes, rewards and notifications, which use Eloquent over MySQL with Phinx migrations. Paystack and Flutterwave sit behind one payment gateway interface, and a cron job runs every minute under a file lock to re-check pending payments, expire unpaid orders, auto-confirm deliveries and send queued emails.</p>
+          <p>A React 19 single-page app serves the customer, provider and admin dashboards, and a CMS-driven Twig site serves the public pages. Both talk to a Slim 4 REST API in PHP, where each role's routes sit behind their own middleware for sessions, CSRF tokens and rate limits. Controllers call domain services for the order flow, pricing, payments, the settlement and wallet ledger, disputes, rewards and notifications, which use Eloquent over MySQL with Phinx migrations. Paystack and Flutterwave sit behind one payment gateway interface, and a cron job runs every minute under a file lock to re-check pending payments, expire unpaid orders, auto-confirm deliveries and send queued emails.</p>
           <p>A payment can arrive by both redirect and webhook, so processing is idempotent and row-locked, and the amount and currency must match exactly, which means no payment is counted twice. Funds are held until the customer confirms, then split into platform commission and provider earnings. Provider balances are derived from ledger entries rather than kept in a balance column, so they can't drift. Disputes freeze funds, and refunds go back through the gateway that took the payment. When the laundry is weighed, the order is re-priced: overpayments are refunded automatically, and the job waits until any balance due is paid.</p>
           <p>Accepting a job is a single conditional UPDATE, so two providers can never claim the same order. Beyond the CSRF tokens and rate limits, gateway credentials are encrypted with libsodium, money and security events go to an audit log, and a customer's contact details are shown only to the provider who needs them.</p>
         </div>
