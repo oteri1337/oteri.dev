@@ -120,9 +120,18 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
 .p-foot { margin-top: 14px; }
 button.p-link { background: none; border: 0; cursor: pointer; font: inherit; }
 
+/* ---------- swipe deck ---------- */
+.sw-deck { position: relative; flex: none; width: var(--sw-w); aspect-ratio: 750 / 1622; margin-bottom: 28px; }
+.sw-card { position: absolute; inset: 0; border-radius: 18px; overflow: hidden; background: #111; box-shadow: 0 16px 40px rgba(0, 0, 0, .45);
+  transform-origin: 50% 100%; transition: transform .34s cubic-bezier(.2, .8, .2, 1), opacity .34s ease, filter .34s ease;
+  touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+.sw-card.dragging { transition: none; cursor: grabbing; }
+.sw-card img { display: block; width: 100%; height: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
+
 /* ---------- screenshots lightbox ---------- */
 html:has(dialog.lightbox[open]) { overflow: hidden; }
-.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; }
+.lightbox { width: 100vw; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: #fff; overflow: hidden; }
+.lightbox[open] { display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 68px 16px 16px; }
 .lightbox::backdrop { background: rgba(6, 9, 15, .9); }
 .lb-bar { position: absolute; top: 0; left: 0; right: 0; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px; z-index: 1; }
 .lb-title { font-weight: 600; }
@@ -130,11 +139,8 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
 .lb-btn { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(255, 255, 255, .12); color: #fff; cursor: pointer; font: 400 26px/1 sans-serif; }
 .lb-btn:hover { background: rgba(255, 255, 255, .22); }
 .lb-btn:disabled { opacity: .3; cursor: default; }
-.lb-track { display: flex; height: 100%; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; overscroll-behavior: contain; }
-.lb-track::-webkit-scrollbar { display: none; }
-.lb-shot { flex: 0 0 100%; height: 100%; margin: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 68px 16px 24px; scroll-snap-align: center; }
-.lb-shot img { max-width: 100%; max-height: calc(100% - 34px); width: auto; height: auto; border-radius: 14px; object-fit: contain; }
-.lb-shot figcaption { font-size: 15px; color: rgba(255, 255, 255, .85); text-align: center; }
+.lb-deck { --sw-w: min(calc(100vw - 48px), calc((100dvh - 150px) * 750 / 1622)); }
+.lb-caption { min-height: 1.5em; font-size: 15px; color: rgba(255, 255, 255, .85); text-align: center; }
 .lb-prev, .lb-next { position: absolute; top: 50%; transform: translateY(-50%); }
 .lb-prev { left: 16px; }
 .lb-next { right: 16px; }
@@ -410,7 +416,8 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
     <div><span class="lb-title" id="lb-title"></span><span class="lb-count" id="lb-count"></span></div>
     <button type="button" class="lb-btn" id="lb-close" aria-label="Close">&times;</button>
   </div>
-  <div class="lb-track" id="lb-track"></div>
+  <div class="sw-deck lb-deck" id="lb-deck"></div>
+  <p class="lb-caption" id="lb-caption" aria-live="polite"></p>
   <button type="button" class="lb-btn lb-prev" id="lb-prev" aria-label="Previous screenshot">&lsaquo;</button>
   <button type="button" class="lb-btn lb-next" id="lb-next" aria-label="Next screenshot">&rsaquo;</button>
 </dialog>
@@ -429,41 +436,159 @@ btn.addEventListener('click', () => {
 });
 label();
 
-// Screenshots: a button with data-shots="x" opens the figures in <template id="shots-x">.
+// Swipe deck: screenshots stacked like cards. Drag the top card left or right
+// and it flies off to show the next one; the deck loops. Tapping the right half
+// of the card or "next" moves forward, the left half or "previous" brings the last
+// card back.
+function makeDeck(deck, cards, onChange) {
+  const n = cards.length;
+  const ac = new AbortController();
+  const on = { signal: ac.signal };
+  const DUR = matchMedia('(prefers-reduced-motion: reduce)').matches ? 10 : 340;
+  const flying = new Set();
+  let i = 0, drag = null, dragEnd = 0;
+  const pos = (p) => p === 0 ? 'none' : `translateY(${Math.min(p, 2) * 14}px) scale(${1 - Math.min(p, 2) * 0.05})`;
+  const away = (c) => innerWidth * 0.5 + c.offsetWidth;
+
+  function layout() {
+    cards.forEach((c, k) => {
+      if (flying.has(c)) return;
+      const p = (k - i + n) % n;
+      c.style.zIndex = n - p;
+      c.style.transform = pos(p);
+      c.style.opacity = p > 2 ? '0' : '1';
+      c.style.filter = p ? 'brightness(.6)' : '';
+      c.setAttribute('aria-hidden', p ? 'true' : 'false');
+    });
+    onChange(i, cards[i]);
+  }
+  // Throw the top card off to the left (-1) or right (1).
+  function fling(dir, dy = 0) {
+    if (n < 2) return layout();
+    const c = cards[i];
+    flying.add(c);
+    c.style.transition = `transform ${DUR}ms ease-in, opacity ${DUR}ms ease-in`;
+    c.style.transform = `translate(${dir * away(c)}px, ${dy}px) rotate(${dir * 22}deg)`;
+    c.style.opacity = '0';
+    i = (i + 1) % n;
+    layout();
+    clearTimeout(c.swTimer);
+    c.swTimer = setTimeout(() => {
+      flying.delete(c);
+      c.style.transition = 'none';
+      layout();
+      void c.offsetWidth;
+      c.style.transition = '';
+    }, DUR);
+  }
+  // Bring the previous card back in from the left.
+  function rewind() {
+    if (n < 2) return;
+    i = (i - 1 + n) % n;
+    const c = cards[i];
+    clearTimeout(c.swTimer);
+    flying.delete(c);
+    c.style.transition = 'none';
+    c.style.zIndex = n + 1;
+    c.style.opacity = '0';
+    c.style.transform = `translate(${-away(c)}px, 0) rotate(-22deg)`;
+    void c.offsetWidth;
+    c.style.transition = '';
+    layout();
+  }
+
+  deck.addEventListener('pointerdown', (e) => {
+    const c = cards[i];
+    if (!c.contains(e.target) || e.button > 0 || flying.has(c)) return;
+    drag = { c, id: e.pointerId, x: e.clientX, y: e.clientY, dx: 0, dy: 0, moved: false, pts: [[e.timeStamp, e.clientX]] };
+    c.setPointerCapture(e.pointerId);
+    c.classList.add('dragging');
+  }, on);
+  deck.addEventListener('pointermove', (e) => {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { c } = drag;
+    drag.dx = e.clientX - drag.x;
+    drag.dy = e.clientY - drag.y;
+    if (Math.hypot(drag.dx, drag.dy) > 6) drag.moved = true;
+    drag.pts.push([e.timeStamp, e.clientX]);
+    if (drag.pts.length > 5) drag.pts.shift();
+    c.style.transform = `translate(${drag.dx}px, ${drag.dy * 0.4}px) rotate(${drag.dx * 0.05}deg)`;
+    if (n > 1) {
+      // the card underneath rises as the top one is pulled away
+      const under = cards[(i + 1) % n];
+      const k = Math.min(1, Math.abs(drag.dx) / c.offsetWidth);
+      under.classList.add('dragging');
+      under.style.transform = `translateY(${14 * (1 - k)}px) scale(${0.95 + 0.05 * k})`;
+      under.style.filter = `brightness(${0.6 + 0.4 * k})`;
+    }
+  }, on);
+  function end(e) {
+    if (!drag || e.pointerId !== drag.id) return;
+    const { c, dx, dy, moved, pts } = drag;
+    drag = null;
+    cards.forEach((x) => x.classList.remove('dragging'));
+    if (moved) dragEnd = e.timeStamp;
+    const [t0, x0] = pts[0], [t1, x1] = pts[pts.length - 1];
+    const v = (x1 - x0) / Math.max(1, t1 - t0);
+    const fast = Math.abs(v) > 0.45 && Math.abs(dx) > 24;
+    if (e.type !== 'pointercancel' && (fast || Math.abs(dx) > c.offsetWidth * 0.3)) fling(Math.sign(fast ? v : dx), dy * 0.4);
+    else layout();
+  }
+  deck.addEventListener('pointerup', end, on);
+  deck.addEventListener('pointercancel', end, on);
+  deck.addEventListener('click', (e) => {
+    if (e.timeStamp - dragEnd < 400) return;
+    const c = cards[i];
+    if (!c.contains(e.target)) return;
+    const r = c.getBoundingClientRect();
+    if (e.clientX < r.left + r.width / 2) rewind(); else fling(-1);
+  }, on);
+
+  cards.forEach((c) => { c.classList.add('sw-card'); c.style.transition = 'none'; deck.append(c); });
+  layout();
+  void deck.offsetWidth;
+  cards.forEach((c) => { c.style.transition = ''; });
+  return {
+    next: () => fling(-1),
+    prev: rewind,
+    destroy() { ac.abort(); cards.forEach((c) => clearTimeout(c.swTimer)); deck.replaceChildren(); },
+  };
+}
+
+// Screenshots: a button with data-shots="x" opens the figures in <template id="shots-x"> as a swipe deck.
 const lb = document.getElementById('lightbox');
-const track = document.getElementById('lb-track');
-const prev = document.getElementById('lb-prev');
-const next = document.getElementById('lb-next');
+const deckEl = document.getElementById('lb-deck');
+const caption = document.getElementById('lb-caption');
 const count = document.getElementById('lb-count');
-const current = () => Math.round(track.scrollLeft / Math.max(1, track.clientWidth));
-function update() {
-  const n = track.children.length, i = current();
-  count.textContent = (i + 1) + ' / ' + n;
-  prev.disabled = i <= 0;
-  next.disabled = i >= n - 1;
-}
-function go(step) {
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  track.scrollTo({ left: (current() + step) * track.clientWidth, behavior: reduce ? 'auto' : 'smooth' });
-}
+let deck = null;
 document.querySelectorAll('[data-shots]').forEach((b) => b.addEventListener('click', () => {
-  track.replaceChildren(document.getElementById('shots-' + b.dataset.shots).content.cloneNode(true));
+  const figs = [...document.getElementById('shots-' + b.dataset.shots).content.querySelectorAll('figure')];
+  const cards = figs.map((f) => {
+    const card = document.createElement('div');
+    const img = f.querySelector('img').cloneNode();
+    img.draggable = false;
+    card.append(img);
+    card.dataset.caption = f.querySelector('figcaption').textContent;
+    return card;
+  });
   document.getElementById('lb-title').textContent = b.closest('.project').querySelector('h3').textContent;
   lb.showModal();
-  track.scrollLeft = 0;
-  update();
+  deck = makeDeck(deckEl, cards, (i, card) => {
+    count.textContent = (i + 1) + ' / ' + cards.length;
+    caption.textContent = card.dataset.caption;
+  });
 }));
-track.addEventListener('scroll', update, { passive: true });
-prev.addEventListener('click', () => go(-1));
-next.addEventListener('click', () => go(1));
+document.getElementById('lb-prev').addEventListener('click', () => deck && deck.prev());
+document.getElementById('lb-next').addEventListener('click', () => deck && deck.next());
 document.getElementById('lb-close').addEventListener('click', () => lb.close());
 lb.addEventListener('keydown', (e) => {
-  if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
-  if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+  if (!deck) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); deck.prev(); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); deck.next(); }
 });
-// a click on the dark area around a screenshot closes it
-lb.addEventListener('click', (e) => { if (e.target === lb || e.target.classList.contains('lb-shot')) lb.close(); });
-lb.addEventListener('close', () => track.replaceChildren());
+// a click on the dark area around the cards closes it
+lb.addEventListener('click', (e) => { if (e.target === lb || e.target === deckEl) lb.close(); });
+lb.addEventListener('close', () => { if (!lb.open && deck) { deck.destroy(); deck = null; } });
 </script>
 </body>
 </html>
