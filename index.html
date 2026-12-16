@@ -65,7 +65,7 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 .skip:focus { left: 8px; }
 svg.ic { width: 32px; height: 32px; flex: none; display: block; }
 
-.page { padding: 48px clamp(16px, 4vw, 56px) 64px; }
+.page { max-width: 860px; margin: 0 auto; padding: 48px 16px 64px; }
 
 /* ---------- intro ---------- */
 .intro { position: relative; text-align: center; }
@@ -91,8 +91,6 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
 .card h3 { font-size: 16px; font-weight: 600; }
 .soft { color: var(--soft); }
 .note { text-align: center; color: var(--soft); font-size: 15px; margin: -6px 0 18px; }
-.divider { display: flex; align-items: center; gap: 14px; margin: 64px 0 0; color: var(--soft); font-size: 13px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
-.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 
 /* ---------- projects ---------- */
 .project { padding: 0; overflow: hidden; }
@@ -105,12 +103,6 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
 .p-arch { grid-area: arch; min-width: 0; }
 .p-dec { grid-area: dec; }
 .project pre { grid-area: code; }
-@media (min-width: 1000px) {
-  .project .body { padding: 26px; column-gap: 40px; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); grid-template-areas: "head arch" "shot arch" "sum arch" "stack arch" "dec arch" "code arch"; grid-template-rows: repeat(5, auto) 1fr; }
-  .p-arch { align-self: start; }
-  .p-arch > .label-sm:first-child { margin-top: 0; }
-  .project pre { align-self: start; }
-}
 .p-head { display: flex; align-items: center; gap: 12px; }
 .p-head svg { width: 42px; height: 42px; flex: none; }
 .p-head h3 { font-size: 22px; font-weight: 700; line-height: 1.2; }
@@ -143,44 +135,7 @@ pre .c { color: #8d93a3; }
 pre .s { color: #9ccc8f; }
 pre .k { color: #8fb8ff; }
 
-/* ---------- other sections ---------- */
-.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; list-style: none; padding: 0; }
-.tile { display: flex; align-items: center; gap: 12px; background: var(--card); border-radius: 15px; padding: 16px 14px; min-width: 0; }
-.tile b { display: block; font-weight: 600; }
-.tile span { display: block; font-size: 14px; color: var(--soft); line-height: 1.35; }
-.tile.stat b { font-size: 24px; font-weight: 700; line-height: 1.1; }
-@media (max-width: 380px) { .tile { padding: 14px 10px; gap: 10px; } .tile.stat b { font-size: 21px; } }
-.rows { display: grid; gap: 12px; list-style: none; padding: 0; }
-.row { display: grid; grid-template-columns: 40px minmax(0, 1fr) auto; align-items: center; gap: 14px; background: var(--card); border-radius: 15px; padding: 16px; }
-.row .ic { width: 36px; height: 36px; }
-.row .mid b { display: block; font-weight: 600; text-transform: uppercase; letter-spacing: .02em; }
-.row .mid span, .row .end span { display: block; font-size: 14px; }
-.row .end { text-align: right; font-size: 14px; }
-.row.wide { grid-template-columns: 40px minmax(0, 1fr); align-items: start; }
-.row.wide .mid b { text-transform: none; letter-spacing: 0; }
-.row.wide .mid span { color: var(--soft); margin-top: 2px; line-height: 1.45; }
-.badge { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; color: #fff; font: 600 12px/1 var(--mono); }
-.bars { display: grid; gap: 10px; margin-top: 12px; }
-.bar { display: grid; grid-template-columns: 92px 1fr 36px; align-items: center; gap: 10px; font-size: 15px; }
-.bar .track { height: 10px; border-radius: 99px; background: var(--rule); overflow: hidden; }
-.bar .fill { display: block; height: 100%; border-radius: 99px; background: var(--link); width: calc(var(--v) * 1%); }
-.bar.rust .fill { background: #CE422B; }
-.bar b { font-weight: 600; text-align: right; }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; margin-top: 12px; }
-.chips li { background: var(--bg); border-radius: 99px; padding: 6px 12px; font-size: 14px; }
-.chips li b { color: var(--link); font-weight: 600; margin-left: 4px; }
-.journey .row { grid-template-columns: 52px minmax(0, 1fr); align-items: start; }
-.rows.cols { grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
-.cards3 { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
-.cards3 > .card { margin-top: 0; }
-.about-grid, .edu-grid { display: grid; gap: 12px; }
-@media (min-width: 700px) { .tiles.many { grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); } }
-@media (min-width: 900px) {
-  .about-grid { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); }
-  .edu-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); align-items: start; }
-}
-.journey .yr { font-weight: 700; font-size: 15px; padding-top: 1px; }
-.journey p { font-size: 15px; }
+/* ---------- contact ---------- */
 .contact-card { text-align: center; }
 .contact-card .contact-row { margin-top: 16px; }
 footer { text-align: center; color: var(--soft); font-size: 14px; margin-top: 28px; }
@@ -198,24 +153,16 @@ footer { text-align: center; color: var(--soft); font-size: 14px; margin-top: 28
   <symbol id="i-linkedin" viewBox="0 0 32 32"><rect width="32" height="32" rx="6" fill="#0A66C2"/><circle cx="9.5" cy="9.5" r="2.4" fill="#fff"/><rect x="7.4" y="13" width="4.2" height="12" fill="#fff"/><path d="M14.6 13h4v1.7c.7-1.1 2-2 3.9-2 3.2 0 4.5 2 4.5 5.4V25h-4.2v-6.2c0-1.6-.5-2.6-1.9-2.6-1.5 0-2.1 1.1-2.1 2.6V25h-4.2z" fill="#fff"/></symbol>
   <symbol id="i-mail" viewBox="0 0 32 32"><rect x="3" y="7" width="26" height="18" rx="3" fill="#fff"/><path d="M3 10v13a2 2 0 0 0 2 2h4V13.5z" fill="#4285F4"/><path d="M29 10v13a2 2 0 0 1-2 2h-4V13.5z" fill="#34A853"/><path d="M4.4 8.6 16 17.2l11.6-8.6" fill="none" stroke="#EA4335" stroke-width="3" stroke-linejoin="round"/></symbol>
   <symbol id="i-leetcode" viewBox="0 0 32 32"><path d="M20.5 4.5 10 15.2a3.6 3.6 0 0 0 0 5.1l4.2 4.2a3.6 3.6 0 0 0 5.1 0l2.4-2.4" fill="none" stroke="#FFA116" stroke-width="3" stroke-linecap="round"/><path d="M14.5 17.8h11.5" stroke="#B3B3B3" stroke-width="3" stroke-linecap="round"/><path d="M10 15.2l4.3-4.3a3.6 3.6 0 0 1 5.1 0l2.3 2.3" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></symbol>
-  <symbol id="i-o" viewBox="0 0 32 32"><circle cx="16" cy="16" r="15" fill="#4B3B8F"/><circle cx="16" cy="16" r="6.5" fill="none" stroke="#fff" stroke-width="3.4"/></symbol>
-  <symbol id="i-cap" viewBox="0 0 32 32"><path d="M8 15.5v6c0 2.2 3.6 4 8 4s8-1.8 8-4v-6l-8 4z" fill="#5B7DB8"/><path d="M1.5 12 16 5l14.5 7L16 19z" fill="#3E5C8A"/><path d="M27.5 13.5v8" stroke="#F2B233" stroke-width="2" stroke-linecap="round"/><circle cx="27.5" cy="22.5" r="1.6" fill="#F2B233"/></symbol>
   <!-- project icons -->
   <symbol id="p-statements" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#5b4bd1"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M5.75 12.25L16 6.5l10.25 5.75z"/><path d="M10 15.25v6.25M16 15.25v6.25M22 15.25v6.25M6.25 25h19.5"/></g></symbol>
   <symbol id="p-typing" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#0e9f6e"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="5.5" y="8.5" width="21" height="15" rx="3"/><path d="M10.5 13.5h.01M14.17 13.5h.01M17.83 13.5h.01M21.5 13.5h.01"/><path d="M12 18.5h8"/></g></symbol>
   <symbol id="p-washer" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#2496ED"/><g fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round"><rect x="7.5" y="5.5" width="17" height="21" rx="3"/><circle cx="16" cy="17" r="5"/><path d="M11 9.5h.01M14 9.5h4"/><path d="M13 17.5c1 .9 2 .9 3 0s2-.9 3 0"/></g></symbol>
   <symbol id="i-blog" viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#F57C00"/><g fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M9 7.5h14v17H9z"/><path d="M12.5 12h7M12.5 16h7M12.5 20h4"/></g></symbol>
   <!-- tech icons -->
-  <symbol id="i-rust" viewBox="0 0 32 32"><circle cx="16" cy="16" r="13" fill="none" stroke="currentColor" stroke-width="3" stroke-dasharray="2.3 1.6"/><circle cx="16" cy="16" r="10.2" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 22.5v-13h5a3.6 3.6 0 0 1 0 7.2h-5M16.5 16.7l4 5.8" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
   <symbol id="i-js" viewBox="0 0 32 32"><rect width="32" height="32" rx="3" fill="#F7DF1E"/><path d="M14.5 14v8.6c0 2.6-1.4 3.7-3.4 3.7-1.5 0-2.5-.7-3.1-1.8l1.7-1c.4.6.7 1 1.3 1 .6 0 1-.3 1-1.4V14zM18.6 22.8c.6.9 1.3 1.6 2.6 1.6 1 0 1.7-.5 1.7-1.2 0-.8-.7-1.1-1.9-1.6l-.6-.3c-1.9-.8-3.1-1.7-3.1-3.8 0-1.9 1.4-3.3 3.7-3.3 1.6 0 2.8.6 3.6 2l-1.9 1.3c-.4-.8-.9-1.1-1.7-1.1-.7 0-1.2.5-1.2 1.1 0 .8.5 1.1 1.6 1.6l.6.3c2.2 1 3.5 1.9 3.5 4.1 0 2.3-1.8 3.6-4.3 3.6-2.4 0-3.9-1.1-4.7-2.6z" fill="#000"/></symbol>
   <symbol id="i-react" viewBox="0 0 32 32"><g fill="none" stroke="#149ECA" stroke-width="1.7"><ellipse cx="16" cy="16" rx="13.5" ry="5.2"/><ellipse cx="16" cy="16" rx="13.5" ry="5.2" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="13.5" ry="5.2" transform="rotate(120 16 16)"/></g><circle cx="16" cy="16" r="2.7" fill="#149ECA"/></symbol>
-  <symbol id="i-rn" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#4F8FD6"/><g fill="none" stroke="#fff" stroke-width="1.5"><ellipse cx="16" cy="16" rx="10.5" ry="4"/><ellipse cx="16" cy="16" rx="10.5" ry="4" transform="rotate(60 16 16)"/><ellipse cx="16" cy="16" rx="10.5" ry="4" transform="rotate(120 16 16)"/></g><circle cx="16" cy="16" r="2.1" fill="#fff"/></symbol>
-  <symbol id="i-node" viewBox="0 0 32 32"><path d="M16 2.5 28 9.3v13.4L16 29.5 4 22.7V9.3z" fill="#5FA04E"/><path d="M16 7.5 23.6 12v8L16 24.5 8.4 20v-8z" fill="none" stroke="#fff" stroke-opacity=".85" stroke-width="1.6"/></symbol>
   <symbol id="i-php" viewBox="0 0 32 32"><ellipse cx="16" cy="16" rx="15" ry="9.5" fill="#777BB4"/><path d="M6.8 20.5 8.4 12h3.4c1.8 0 2.6 1 2.2 2.7-.4 1.8-1.7 2.7-3.5 2.7H9l-.6 3.1zM13.4 18.4 15 10h1.6l-.4 2.1h1.6c1.5 0 2.1.7 1.8 2l-.8 4.3h-1.6l.7-3.8c.1-.6 0-.9-.6-.9h-1.4l-.9 4.7zM19.8 20.5 21.4 12h3.4c1.8 0 2.6 1 2.2 2.7-.4 1.8-1.7 2.7-3.5 2.7H22l-.6 3.1z" fill="#fff"/><path d="M9.4 15.9h1.1c.8 0 1.3-.4 1.5-1.2.1-.8-.2-1.2-1-1.2H9.9zM22.4 15.9h1.1c.8 0 1.3-.4 1.5-1.2.1-.8-.2-1.2-1-1.2h-1.1z" fill="#777BB4"/></symbol>
   <symbol id="i-sql" viewBox="0 0 32 32"><path d="M6 8v16c0 2.2 4.5 4 10 4s10-1.8 10-4V8z" fill="#E48E00"/><ellipse cx="16" cy="8" rx="10" ry="4" fill="#F5A623"/><path d="M6 13.5c0 2.2 4.5 4 10 4s10-1.8 10-4M6 19c0 2.2 4.5 4 10 4s10-1.8 10-4" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.4"/></symbol>
-  <symbol id="i-term" viewBox="0 0 32 32"><rect x="2" y="4" width="28" height="24" rx="4" fill="#111" stroke="#fff" stroke-opacity=".18"/><path d="M8 12l4 4-4 4" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 21h8" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></symbol>
-  <symbol id="i-docker" viewBox="0 0 32 32"><g fill="#2496ED"><rect x="5" y="13.5" width="4" height="4" rx=".6"/><rect x="10" y="13.5" width="4" height="4" rx=".6"/><rect x="15" y="13.5" width="4" height="4" rx=".6"/><rect x="20" y="13.5" width="4" height="4" rx=".6"/><rect x="10" y="8.5" width="4" height="4" rx=".6"/><rect x="15" y="8.5" width="4" height="4" rx=".6"/><rect x="15" y="3.5" width="4" height="4" rx=".6"/><path d="M2.5 19h25.2c.9-.9 1.6-2.2 1.8-3.5.9 0 1.7-.3 2.1-.9-.6-.6-1.6-.8-2.5-.6-.3-.9-.9-1.6-1.6-2-.7.9-.8 2.2-.5 3.2-.3.1-.6.1-.9.1H2.6C2.4 24.8 6.6 28.5 14 28.5c7.5 0 12.4-3.2 13.9-9.5z"/></g></symbol>
-  <symbol id="i-git" viewBox="0 0 32 32"><rect x="5.5" y="5.5" width="21" height="21" rx="4" transform="rotate(45 16 16)" fill="#F05032"/><path d="M12.3 10.6l4.2 4.2v6.4M16.5 14.8l3.9 3.9" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><g fill="#fff"><circle cx="16.5" cy="21.6" r="2.1"/><circle cx="20.6" cy="18.9" r="2.1"/><circle cx="12.3" cy="10.6" r="2.1"/></g></symbol>
   <symbol id="i-html" viewBox="0 0 32 32"><path d="M4 3h24l-2.2 24.5L16 30l-9.8-2.5z" fill="#E44D26"/><path d="M16 5.2v22.6l7.9-2.2L25.8 5.2z" fill="#F16529"/><path d="M9.5 9h13l-.3 3.2h-9.3l.3 3h8.7l-.7 7.4-5.2 1.5-5.2-1.5-.3-3.7h3l.2 1.8 2.3.7 2.3-.7.3-2.7H10.1z" fill="#fff"/></symbol>
   <symbol id="i-css" viewBox="0 0 32 32"><path d="M4 3h24l-2.2 24.5L16 30l-9.8-2.5z" fill="#1572B6"/><path d="M16 5.2v22.6l7.9-2.2L25.8 5.2z" fill="#33A9DC"/><path d="M9.5 9h13l-.3 3.2h-6.4l6.1 3-.7 7.4-5.2 1.5-5.2-1.5-.3-3.7h3l.2 1.8 2.3.7 2.3-.7.3-2.7h-6.3l-.3-3 6.2-2.6H9.8z" fill="#fff"/></symbol>
   <symbol id="i-pdf" viewBox="0 0 32 32"><path d="M7 2.5h12.5L26 9v20.5H7z" fill="#E5252A"/><path d="M19.5 2.5V9H26" fill="#F7A1A3"/><path d="M10 22.5v-6h2.2a1.8 1.8 0 0 1 0 3.6H10M15 22.5v-6h1.6a3 3 0 0 1 0 6zM21 22.5v-6h3M21 19.5h2.5" fill="none" stroke="#fff" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></symbol>
@@ -224,13 +171,6 @@ footer { text-align: center; color: var(--soft); font-size: 14px; margin-top: 28
   <symbol id="i-twig" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#8DC73F"/><path d="M16 26V11" stroke="#fff" stroke-width="2.4" stroke-linecap="round"/><path d="M16 18c-3.4-.6-5.6-3-6-6.8 3.5.4 5.7 2.8 6 6.8zM16 13.5c2.6-.8 4.3-2.9 4.6-6 -2.8.4-4.6 2.5-4.6 6z" fill="#fff"/></symbol>
   <symbol id="i-webpack" viewBox="0 0 32 32"><path d="M16 2 28.5 9v14L16 30 3.5 23V9z" fill="#8ED6FB"/><path d="M16 9.5 22.5 13v6.5L16 23l-6.5-3.5V13z" fill="#1C78C0"/></symbol>
   <symbol id="i-blogger" viewBox="0 0 32 32"><rect width="32" height="32" rx="7" fill="#FF5722"/><path d="M11 8h6a4 4 0 0 1 0 8h-6zM11 16h7.5a4 4 0 0 1 0 8H11z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linejoin="round"/></symbol>
-  <!-- systems -->
-  <symbol id="s-realtime" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#E0245E"/><path d="M6 16h4.5l3-7 5 14 3-7H26" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="s-box" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#2496ED"/><path d="M16 6.5 24.5 11v10L16 25.5 7.5 21V11zM7.5 11 16 15.5 24.5 11M16 15.5v10" fill="none" stroke="#fff" stroke-width="2" stroke-linejoin="round"/></symbol>
-  <symbol id="s-server" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#0E9F6E"/><g fill="none" stroke="#fff" stroke-width="2"><rect x="8" y="7.5" width="16" height="7" rx="1.6"/><rect x="8" y="17.5" width="16" height="7" rx="1.6"/></g><g fill="#fff"><circle cx="12" cy="11" r="1.2"/><circle cx="12" cy="21" r="1.2"/></g></symbol>
-  <symbol id="s-shield" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#F57C00"/><path d="M16 6.5 9 9.5v5c0 4.6 3 8.4 7 10 4-1.6 7-5.4 7-10v-5zM12.8 15.6l2.2 2.2 4.2-4.2" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="s-cycle" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#3D5AFE"/><path d="M8.5 16a7.5 7.5 0 0 1 13.2-4.9M23.5 16a7.5 7.5 0 0 1-13.2 4.9M22 7.5v4h-4M10 24.5v-4h4" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
-  <symbol id="s-data" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#7C4DFF"/><g fill="none" stroke="#fff" stroke-width="2"><ellipse cx="16" cy="10" rx="7" ry="2.8"/><path d="M9 10v12c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8V10M9 16c0 1.5 3.1 2.8 7 2.8s7-1.3 7-2.8"/></g></symbol>
 </svg>
 
 <main id="main" class="page">
@@ -483,147 +423,6 @@ $claimed = Order::where(<span class="s">'id'</span>, $order-&gt;id)
         </div>
       </div>
     </article>
-  </section>
-
-  <p class="divider">More about me</p>
-
-  <section aria-labelledby="about-h">
-    <h2 id="about-h">About</h2>
-    <div class="about-grid">
-    <div class="card">
-      <p>I'm a full-stack engineer. Since 2019 I have built web and mobile applications for clients, usually as the only developer, which meant owning the whole lifecycle: software and database design, secure system design, REST APIs, CI/CD, backups, deployment and support.</p>
-      <p class="soft">That ownership pulled me deep into how systems behave in production: real-time features, Linux, containers, web servers and security under attack. Today I put most of my energy into the fundamentals that decide whether software is fast or slow, and I practise them deliberately in Rust.</p>
-    </div>
-    <ul class="tiles">
-      <li class="tile stat"><svg class="ic" aria-hidden="true"><use href="#i-code"/></svg><div><b>2016</b><span>first website</span></div></li>
-      <li class="tile stat"><svg class="ic" aria-hidden="true"><use href="#i-o"/></svg><div><b>2019</b><span>freelance since</span></div></li>
-      <li class="tile stat"><svg class="ic" aria-hidden="true"><use href="#i-leetcode"/></svg><div><b>296</b><span>LeetCode solved</span></div></li>
-      <li class="tile stat"><svg class="ic" aria-hidden="true"><use href="#i-rust"/></svg><div><b>192</b><span>of them in Rust</span></div></li>
-    </ul>
-    </div>
-  </section>
-
-  <section aria-labelledby="focus-h">
-    <h2 id="focus-h">Focus</h2>
-    <p class="note">What makes a solution fast or slow</p>
-    <ul class="rows cols">
-      <li class="row wide"><span class="badge" style="background:#3096F3" aria-hidden="true">O(n)</span><div class="mid"><b>Time and space complexity</b><span>I estimate the cost of an approach before writing it, and pick the algorithm that fits the input size and the memory available.</span></div></li>
-      <li class="row wide"><span class="badge" style="background:#0E9F6E" aria-hidden="true">{ }</span><div class="mid"><b>Data structures</b><span>Chosen for the access pattern: what gets read, written and searched, and how often, rather than out of habit.</span></div></li>
-      <li class="row wide"><span class="badge" style="background:#F57C00" aria-hidden="true">idx</span><div class="mid"><b>Schemas and indexes</b><span>Normalised schemas, with indexes designed around the queries an application actually runs, and transactions and row locks where correctness depends on them.</span></div></li>
-      <li class="row wide"><span class="badge" style="background:#7C4DFF" aria-hidden="true">?</span><div class="mid"><b>Judgement</b><span>The right tool for each problem, knowing how to scale a system, and recognising when scaling would be overkill.</span></div></li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="systems-h">
-    <h2 id="systems-h">Systems</h2>
-    <p class="note">What I've run in production</p>
-    <ul class="rows cols">
-      <li class="row wide"><svg class="ic" aria-hidden="true"><use href="#s-realtime"/></svg><div class="mid"><b>Real-time</b><span>Live updates and charts over Server-Sent Events and WebSockets, choosing between them and plain HTTP per feature by latency, data direction and load.</span></div></li>
-      <li class="row wide"><svg class="ic" aria-hidden="true"><use href="#s-box"/></svg><div class="mid"><b>Linux and containers</b><span>Debian servers run with least privilege: users, groups and permissions, capabilities, systemd. The trade-offs between deployment platforms and tools, containers versus virtual machines, and how containers work under the hood, with Docker and Podman in practice.</span></div></li>
-      <li class="row wide"><svg class="ic" aria-hidden="true"><use href="#s-server"/></svg><div class="mid"><b>Web servers</b><span>How Caddy, Nginx and Traefik handle reverse proxying, load balancing and rate limiting in front of an application.</span></div></li>
-      <li class="row wide"><svg class="ic" aria-hidden="true"><use href="#s-shield"/></svg><div class="mid"><b>Security</b><span>Monitoring and alerting that detect attacks and block malicious traffic, built after client applications came under attack, plus on-call incident response under pressure.</span></div></li>
-      <li class="row wide"><svg class="ic" aria-hidden="true"><use href="#s-cycle"/></svg><div class="mid"><b>Delivery</b><span>CI/CD with GitHub Actions, scripted rsync-over-SSH deploys, cron jobs for scheduled work and automated backups.</span></div></li>
-      <li class="row wide"><svg class="ic" aria-hidden="true"><use href="#s-data"/></svg><div class="mid"><b>Data</b><span>MySQL, MariaDB and PostgreSQL schema design, query-driven indexes, transactions and row locking, and read-through caching with Redis.</span></div></li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="practice-h">
-    <h2 id="practice-h">Practice</h2>
-    <p class="note">Deliberate practice on <a href="https://leetcode.com/u/oteri1337/">LeetCode</a>, December 2026</p>
-    <div class="cards3">
-    <div class="card">
-      <h3>Solutions by language</h3>
-      <div class="bars">
-        <div class="bar rust"><span>Rust</span><span class="track"><span class="fill" style="--v:100"></span></span><b>192</b></div>
-        <div class="bar"><span>JavaScript</span><span class="track"><span class="fill" style="--v:45.3"></span></span><b>87</b></div>
-        <div class="bar"><span>MySQL</span><span class="track"><span class="fill" style="--v:9.9"></span></span><b>19</b></div>
-      </div>
-    </div>
-    <div class="card">
-      <h3>Problems by difficulty</h3>
-      <div class="bars">
-        <div class="bar"><span>Easy</span><span class="track"><span class="fill" style="--v:100"></span></span><b>228</b></div>
-        <div class="bar"><span>Medium</span><span class="track"><span class="fill" style="--v:28.1"></span></span><b>64</b></div>
-        <div class="bar"><span>Hard</span><span class="track"><span class="fill" style="--v:1.8"></span></span><b>4</b></div>
-      </div>
-    </div>
-    <div class="card">
-      <h3>Algorithm areas</h3>
-      <ul class="chips">
-        <li>Sorting<b>36</b></li>
-        <li>Depth-first search<b>27</b></li>
-        <li>Dynamic programming<b>17</b></li>
-        <li>Backtracking<b>15</b></li>
-        <li>Monotonic stacks<b>8</b></li>
-        <li>Breadth-first search</li>
-        <li>Binary trees and BSTs</li>
-        <li>Two pointers</li>
-      </ul>
-    </div>
-  </div>
-  </section>
-
-  <section aria-labelledby="stack-h">
-    <h2 id="stack-h">Stack</h2>
-    <ul class="tiles many">
-      <li class="tile"><svg class="ic" aria-hidden="true"><use href="#i-rust"/></svg><div><b>Rust</b><span>Algorithms practice</span></div></li>
-      <li class="tile"><svg class="ic" aria-hidden="true"><use href="#i-js"/></svg><div><b>JavaScript</b><span>Web, apps, APIs</span></div></li>
-      <li class="tile"><svg class="ic" aria-hidden="true"><use href="#i-react"/></svg><div><b>React</b><span>Web apps</span></div></li>
-      <li class="tile"><svg class="ic" aria-hidden="true"><use href="#i-rn"/></svg><div><b>React Native</b><span>Mobile apps, Expo</span></div></li>
-      <li class="tile"><svg class="ic" aria-hidden="true"><use href="#i-node"/></svg><div><b>Node.js</b><span>Express, real-time</span></div></li>
-      <li class="tile"><svg class="ic" aria-hidden="true"><use href="#i-php"/></svg><div><b>PHP</b><span>Slim, Eloquent</span></div></li>
-      <li class="tile"><svg class="ic" aria-hidden="true"><use href="#i-sql"/></svg><div><b>SQL</b><span>MySQL, MariaDB, PostgreSQL</span></div></li>
-      <li class="tile"><svg class="ic" aria-hidden="true"><use href="#i-term"/></svg><div><b>Linux &amp; Bash</b><span>Debian servers</span></div></li>
-      <li class="tile"><svg class="ic" aria-hidden="true"><use href="#i-docker"/></svg><div><b>Docker</b><span>and Podman</span></div></li>
-      <li class="tile"><svg class="ic" aria-hidden="true"><use href="#i-git"/></svg><div><b>Git</b><span>GitHub Actions</span></div></li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="history-h">
-    <h2 id="history-h">Work History</h2>
-    <ul class="rows cols">
-      <li class="row"><svg class="ic" aria-hidden="true"><use href="#i-o"/></svg><div class="mid"><b>Self-employed</b><span>2019 - Present</span></div><div class="end"><span>Freelance</span><span>Full Stack</span></div></li>
-      <li class="row"><svg class="ic" aria-hidden="true"><use href="#i-blog"/></svg><div class="mid"><b><a href="https://fupreblog.blogspot.com/">Fupreblog</a></b><span>2016 - 2019</span></div><div class="end"><span>Part-time</span><span>Founder</span></div></li>
-    </ul>
-  </section>
-
-  <section aria-labelledby="journey-h">
-    <h2 id="journey-h">Journey</h2>
-    <ol class="rows journey cols">
-      <li class="row"><span class="yr">2015</span><p>Start a B.Sc. in Physics at the Federal University of Petroleum Resources (FUPRE).</p></li>
-      <li class="row"><span class="yr">2016</span><p>Found Fupreblog, a blog for FUPRE students. Teach myself HTML, CSS, JavaScript and SEO to grow it, and monetise it with Google AdSense.</p></li>
-      <li class="row"><span class="yr">2019</span><p>Graduate and go freelance. First projects: CRUD applications in PHP and MySQL.</p></li>
-      <li class="row"><span class="yr">Next</span><p>Client apps in React and React Native on shared REST APIs, then real-time features over Server-Sent Events and WebSockets, and cron jobs for scheduled work.</p></li>
-      <li class="row"><span class="yr">Next</span><p>Deploy everywhere from cPanel, Heroku and Render to my own servers over FTP, rsync and SSH, then move from platforms like Dokploy to Linux and containers.</p></li>
-      <li class="row"><span class="yr">Next</span><p>Client applications come under cyber attack. Build monitoring and alerting, block malicious traffic and take on-call incident response.</p></li>
-      <li class="row"><span class="yr">2026</span><p>Build <a href="https://oteri1337.github.io/clarity/">Clarity</a> and Washer, and practise algorithms in Rust on LeetCode.</p></li>
-    </ol>
-  </section>
-
-  <section aria-labelledby="education-h">
-    <h2 id="education-h">Education</h2>
-    <div class="edu-grid">
-    <ul class="rows">
-      <li class="row" style="grid-template-columns:40px minmax(0,1fr)"><svg class="ic" aria-hidden="true"><use href="#i-cap"/></svg><div class="mid"><span style="font-size:16px">Federal University of Petroleum Resources</span><span style="font-size:16px">Bachelor's Degree in Physics (2015 - 2019)</span></div></li>
-    </ul>
-    <div class="card">
-      <h3>Relevant coursework</h3>
-      <ul class="chips">
-        <li>Introduction to Computer Science</li>
-        <li>Computer Programming</li>
-        <li>Introduction to File Processing</li>
-        <li>Computational Physics</li>
-        <li>Numerical Analysis</li>
-        <li>Statistical Methods</li>
-        <li>Mathematical Methods for Physics I and II</li>
-        <li>Vector and Tensor Analysis</li>
-        <li>Differential Equations</li>
-        <li>Digital Electronics</li>
-        <li>Electric Circuits and Electronics</li>
-      </ul>
-      <p class="soft" style="margin-top:12px">Physics trained me to model problems mathematically and to reason about how systems behave as they grow, habits I now bring to algorithms and system performance.</p>
-    </div>
-  </div>
   </section>
 
   <section aria-labelledby="contact-h">
