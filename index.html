@@ -94,30 +94,38 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
 /* ---------- projects ---------- */
 .project { padding: 0; overflow: hidden; }
 .project + .project { margin-top: 20px; }
-.project .body { padding: 18px 16px 20px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "sum" "stack"; }
+.project .body { padding: 18px 16px 20px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "more"; }
 .p-head { grid-area: head; }
-.p-sum { grid-area: sum; }
-.p-stack { grid-area: stack; }
+.p-more { grid-area: more; }
 .p-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .p-head .tech { margin-left: auto; justify-content: flex-end; }
 @media (max-width: 760px) { .p-head .tech { margin-left: 0; width: 100%; justify-content: flex-start; } }
 .p-head > svg, .p-head > img { width: 42px; height: 42px; flex: none; }
 .p-head h3 { font-size: 22px; font-weight: 700; line-height: 1.2; }
 .p-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 12px; font-size: 14px; color: var(--soft); margin-top: 2px; }
+.p-links { display: inline-flex; align-items: center; gap: 2px; }
 .p-link { display: inline-flex; color: var(--link); padding: 2px; margin: -2px 0; border-radius: 6px; transition: transform .15s ease; }
 .p-link svg { width: 19px; height: 19px; }
 .p-link:hover { transform: translateY(-1px); }
 .p-link + .p-link { margin-left: -4px; }
+/* Technical write-up: a dropdown under each project, closed until clicked. */
+.p-more { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
+.p-more > summary { display: inline-flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; user-select: none; -webkit-user-select: none; font-size: 15px; font-weight: 600; color: var(--link); }
+.p-more > summary::-webkit-details-marker { display: none; }
+.p-more > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s ease; }
+.p-more[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
+.p-more > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .p-sum { margin-top: 12px; }
 .p-sum p + p { margin-top: 10px; }
 .p-sum b { font-weight: 600; }
-.tech { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
-.tech li { display: inline-flex; background: var(--bg); border-radius: 99px; font-size: 14px; line-height: 1.2; }
+/* Tech stack as icons; each name shows on hover (title) and is read by screen readers. */
+.tech { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
+.tech li { display: inline-flex; }
 .tech a, .tech a * { cursor: pointer; }
-.tech a { display: inline-flex; align-items: center; gap: 7px; padding: 5px 12px 5px 6px; border-radius: 99px; color: inherit; cursor: pointer; transition: box-shadow .15s ease; }
-.tech a:hover { text-decoration: none; box-shadow: inset 0 0 0 1px var(--line); }
-.tech svg { width: 22px; height: 22px; flex: none; }
-.p-foot { margin-top: 14px; }
+.tech a { display: inline-flex; padding: 2px; border-radius: 8px; color: inherit; transition: transform .15s ease; }
+.tech a:hover { text-decoration: none; transform: translateY(-2px); }
+.tech svg { width: 34px; height: 34px; flex: none; }
+.t-name { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 button.p-link { background: none; border: 0; cursor: pointer; font: inherit; }
 
 /* ---------- swipe deck ---------- */
@@ -232,19 +240,21 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
           <img src="assets/traderfx-logo.png" alt="" width="42" height="42">
           <div>
             <h3 id="traderfx-h">TraderFX</h3>
-            <div class="p-meta"><span>Crypto Exchange · 2020</span></div>
+            <div class="p-meta"><span>Crypto Exchange · 2020</span><span class="p-links"><a class="p-link" href="https://github.com/oteri1337/traderfx" aria-label="Source code on GitHub" title="https://github.com/oteri1337/traderfx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg></a><button type="button" class="p-link" data-shots="traderfx" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></span></div>
           </div>
           <ul class="tech">
-            <li><a href="https://bitcore.io/" title="https://bitcore.io/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-btc"/></svg>bitcore</a></li>
-            <li><a href="https://www.docker.com/" title="https://www.docker.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-docker"/></svg>Docker</a></li>
-            <li><a href="https://expressjs.com/" title="https://expressjs.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-express"/></svg>Express</a></li>
-            <li><a href="https://git-scm.com/" title="https://git-scm.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-git"/></svg>Git</a></li>
-            <li><a href="https://nodejs.org/" title="https://nodejs.org/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-node"/></svg>Node.js</a></li>
-            <li><a href="https://react.dev/" title="https://react.dev/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-react"/></svg>React</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/SQL" title="https://en.wikipedia.org/wiki/SQL" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-sql"/></svg>SQL</a></li>
-            <li><a href="https://github.com/web3/web3.js" title="https://github.com/web3/web3.js" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-eth"/></svg>web3.js</a></li>
+            <li><a href="https://bitcore.io/" title="bitcore" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-btc"/></svg><span class="t-name">bitcore</span></a></li>
+            <li><a href="https://www.docker.com/" title="Docker" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-docker"/></svg><span class="t-name">Docker</span></a></li>
+            <li><a href="https://expressjs.com/" title="Express" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-express"/></svg><span class="t-name">Express</span></a></li>
+            <li><a href="https://git-scm.com/" title="Git" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-git"/></svg><span class="t-name">Git</span></a></li>
+            <li><a href="https://nodejs.org/" title="Node.js" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-node"/></svg><span class="t-name">Node.js</span></a></li>
+            <li><a href="https://react.dev/" title="React" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-react"/></svg><span class="t-name">React</span></a></li>
+            <li><a href="https://en.wikipedia.org/wiki/SQL" title="SQL" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-sql"/></svg><span class="t-name">SQL</span></a></li>
+            <li><a href="https://github.com/web3/web3.js" title="web3.js" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-eth"/></svg><span class="t-name">web3.js</span></a></li>
           </ul>
         </div>
+        <details class="p-more">
+          <summary>Technical details</summary>
         <div class="p-sum">
           <p>A crypto exchange where customers bought and sold Bitcoin, Ethereum and USDT for naira, built for TraderFX Limited with me as the only engineer. At its core is a wallet system built in-house rather than on a wallet provider's API: every customer gets real Bitcoin, Ethereum and USDT wallets generated from seed phrases of their own, which they use to receive, send and swap crypto, alongside a naira wallet.</p>
           <p><b>Wallets.</b> At sign-up the server generates fresh BIP39 seed phrases for the customer, one for Bitcoin and Ethereum and a separate one for USDT, and uses bitcore to derive hierarchical deterministic (HD) accounts from them on BIP44-style paths. Each account can produce an unlimited series of addresses from one phrase. The seed phrases are saved on the customer's record but hidden from every API response, and are read only at the moment a withdrawal is signed. Everything else works from each account's extended public key (xpub), with ethereumjs-wallet turning the Ethereum and USDT xpubs into addresses.</p>
@@ -254,10 +264,8 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
           <p><b>Exchange orders.</b> The server works out every price, so it can't be changed from the browser. To buy, the customer enters an amount in naira. The server converts it to dollars at the buy rate set by the admins, then to Bitcoin, Ethereum or USDT at the current market price from CoinGecko. The customer pays by card through Flutterwave, and the order is marked paid only after Flutterwave confirms the payment. To sell, the customer gets a new deposit address made just for that order. It comes from the company's public key, so the server never needs the company's private keys. When the blockchain shows the expected amount at that address, the order is marked paid, and the naira payout uses a rate that depends on the size of the trade. Each order goes from pending to paid to completed: the customer and the admins are emailed when it comes in, and an admin sends the crypto or the naira and closes it.</p>
           <p><b>Architecture.</b> An Express API in Node.js serves the React single-page app and its admin console. Routes are grouped by resource (users, rates, crypto and naira transactions, products and orders), and their controllers validate input and use Sequelize models over a SQL database, with migrations and seeders. Live prices come from CoinGecko, card payments are verified with Flutterwave and Paystack, shop orders can be paid in crypto through CoinPayments, and Nodemailer and Twilio send the email and SMS for verification and alerts.</p>
         </div>
+        </details>
 
-        <div class="p-stack">
-        <div class="p-meta p-foot"><a class="p-link" href="https://github.com/oteri1337/traderfx" aria-label="Source code on GitHub" title="https://github.com/oteri1337/traderfx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg></a><button type="button" class="p-link" data-shots="traderfx" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></div>
-        </div>
       </div>
       <template id="shots-traderfx">
       <figure class="lb-shot"><img src="assets/traderfx/1-home.jpg" alt="TraderFX app screenshot. Home: sell your coins for naira" width="750" height="1622"><figcaption>Home: sell your coins for naira</figcaption></figure>
@@ -283,28 +291,28 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
           <img src="assets/ehub-logo.png" alt="" width="42" height="42">
           <div>
             <h3 id="ehub-h">Ehub</h3>
-            <div class="p-meta"><span>Student Library &amp; Community App · 2020</span></div>
+            <div class="p-meta"><span>Student Library &amp; Community App · 2020</span><span class="p-links"><button type="button" class="p-link" data-shots="ehub" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></span></div>
           </div>
           <ul class="tech">
-            <li><a href="https://expo.dev/" title="https://expo.dev/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-expo"/></svg>Expo</a></li>
-            <li><a href="https://git-scm.com/" title="https://git-scm.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-git"/></svg>Git</a></li>
-            <li><a href="https://www.php.net/" title="https://www.php.net/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-php"/></svg>PHP</a></li>
-            <li><a href="https://react.dev/" title="https://react.dev/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-react"/></svg>React</a></li>
-            <li><a href="https://reactnative.dev/" title="https://reactnative.dev/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-react"/></svg>React Native</a></li>
-            <li><a href="https://www.slimframework.com/" title="https://www.slimframework.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-slim"/></svg>Slim</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/SQL" title="https://en.wikipedia.org/wiki/SQL" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-sql"/></svg>SQL</a></li>
+            <li><a href="https://expo.dev/" title="Expo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-expo"/></svg><span class="t-name">Expo</span></a></li>
+            <li><a href="https://git-scm.com/" title="Git" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-git"/></svg><span class="t-name">Git</span></a></li>
+            <li><a href="https://www.php.net/" title="PHP" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-php"/></svg><span class="t-name">PHP</span></a></li>
+            <li><a href="https://react.dev/" title="React" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-react"/></svg><span class="t-name">React</span></a></li>
+            <li><a href="https://reactnative.dev/" title="React Native" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-react"/></svg><span class="t-name">React Native</span></a></li>
+            <li><a href="https://www.slimframework.com/" title="Slim" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-slim"/></svg><span class="t-name">Slim</span></a></li>
+            <li><a href="https://en.wikipedia.org/wiki/SQL" title="SQL" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-sql"/></svg><span class="t-name">SQL</span></a></li>
           </ul>
         </div>
+        <details class="p-more">
+          <summary>Technical details</summary>
         <div class="p-sum">
           <p>A library and community app for university students, built once with React Native and Expo for Android, iOS and the web, and published on the Google Play Store and the Apple App Store. Its centre is a library of e-books and course PDFs that students can download and read offline, so studying doesn't depend on having data or a signal.</p>
           <p><b>Library.</b> Books appear as a grid of covers, sorted into categories. A book's page shows its cover, file size and description, with Read Now to open it in the app and a download button to keep it on the phone. Once downloaded, it opens without a connection, and the size shown up front tells students how much data a download will use.</p>
           <p><b>Community.</b> Alongside the library, the app has four more tabs. Community lists the students with their departments, Home is a news feed of posts with photos and comment counts, Forum holds discussion topics for sharing ideas, and Messages is one-to-one chat.</p>
           <p><b>Backend.</b> The app talks to a Slim REST API in PHP, managed through a React admin panel. Admins upload PDFs with their cover images and file them into groups and parent groups, which become the library's categories. They also post events and forum topics, verify students' IDs, and reach users by email or push notification.</p>
         </div>
+        </details>
 
-        <div class="p-stack">
-        <div class="p-meta p-foot"><button type="button" class="p-link" data-shots="ehub" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></div>
-        </div>
       </div>
       <template id="shots-ehub">
       <figure class="lb-shot"><img src="assets/ehub/1-onboarding.jpg" alt="Ehub app screenshot. Welcome screens on first launch" width="750" height="1622"><figcaption>Welcome screens on first launch</figcaption></figure>
@@ -322,27 +330,27 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
           <img src="assets/washer-logo.png" alt="" width="42" height="42">
           <div>
             <h3 id="washer-h">Washer</h3>
-            <div class="p-meta"><span>Laundry App · 2026</span></div>
+            <div class="p-meta"><span>Laundry App · 2026</span><span class="p-links"><button type="button" class="p-link" data-shots="washer" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></span></div>
           </div>
           <ul class="tech">
-            <li><a href="https://laravel.com/docs/eloquent" title="https://laravel.com/docs/eloquent" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-eloquent"/></svg>Eloquent</a></li>
-            <li><a href="https://git-scm.com/" title="https://git-scm.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-git"/></svg>Git</a></li>
-            <li><a href="https://www.php.net/" title="https://www.php.net/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-php"/></svg>PHP</a></li>
-            <li><a href="https://react.dev/" title="https://react.dev/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-react"/></svg>React</a></li>
-            <li><a href="https://www.slimframework.com/" title="https://www.slimframework.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-slim"/></svg>Slim</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/SQL" title="https://en.wikipedia.org/wiki/SQL" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-sql"/></svg>SQL</a></li>
+            <li><a href="https://laravel.com/docs/eloquent" title="Eloquent" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-eloquent"/></svg><span class="t-name">Eloquent</span></a></li>
+            <li><a href="https://git-scm.com/" title="Git" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-git"/></svg><span class="t-name">Git</span></a></li>
+            <li><a href="https://www.php.net/" title="PHP" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-php"/></svg><span class="t-name">PHP</span></a></li>
+            <li><a href="https://react.dev/" title="React" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-react"/></svg><span class="t-name">React</span></a></li>
+            <li><a href="https://www.slimframework.com/" title="Slim" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-slim"/></svg><span class="t-name">Slim</span></a></li>
+            <li><a href="https://en.wikipedia.org/wiki/SQL" title="SQL" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-sql"/></svg><span class="t-name">SQL</span></a></li>
           </ul>
         </div>
+        <details class="p-more">
+          <summary>Technical details</summary>
         <div class="p-sum">
           <p>A two-sided marketplace connecting customers with independent washers and laundry businesses, for on-site washing or pickup and delivery, with payments held in escrow until the customer confirms.</p>
           <p>A React single-page app serves the customer, provider and admin dashboards, and a CMS-driven Twig site serves the public pages. Both talk to a Slim REST API in PHP, where each role's routes sit behind their own sign-in middleware, every request passes a CSRF check, and sign-up, sign-in and password resets are rate-limited. Controllers call domain services for the order flow, pricing, payments, the settlement and wallet ledger, disputes, rewards and notifications, which use Eloquent over a SQL database with Phinx migrations. Paystack and Flutterwave sit behind one payment gateway interface, and a cron job runs every minute under a file lock to re-check pending payments, expire unpaid orders, auto-confirm deliveries and send queued emails.</p>
           <p>A payment can arrive by both redirect and webhook, so processing is idempotent and row-locked, and the amount and currency must match exactly, which means no payment is counted twice. Funds are held until the customer confirms, then split into platform commission and provider earnings. Provider balances are derived from ledger entries rather than kept in a balance column, so they can't drift. Disputes freeze funds, and refunds go back through the gateway that took the payment. When the laundry is weighed, the order is re-priced: overpayments are refunded automatically, and the job waits until any balance due is paid.</p>
           <p>Accepting a job is a single conditional UPDATE, so two providers can never claim the same order. Beyond the CSRF tokens and rate limits, gateway credentials are encrypted with libsodium, money and security events go to an audit log, and a customer's contact details are shown only to the provider who needs them.</p>
         </div>
+        </details>
 
-        <div class="p-stack">
-        <div class="p-meta p-foot"><button type="button" class="p-link" data-shots="washer" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></div>
-        </div>
       </div>
       <template id="shots-washer">
       <figure class="lb-shot"><img src="assets/washer/1-home.jpg" alt="Washer app screenshot. Home: book a hand wash" width="750" height="1622"><figcaption>Home: book a hand wash</figcaption></figure>
@@ -369,26 +377,26 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
           <img src="assets/uniflows-logo.png" alt="" width="42" height="42">
           <div>
             <h3 id="statements-h">Uniflows</h3>
-            <div class="p-meta"><span>Analytics From Bank Statements · 2026</span></div>
+            <div class="p-meta"><span>Analytics From Bank Statements · 2026</span><span class="p-links"><a class="p-link" href="https://oteri1337.github.io/clarity/statements.html" aria-label="Live site" title="https://oteri1337.github.io/clarity/statements.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"/></svg></a><a class="p-link" href="https://github.com/oteri1337/clarity" aria-label="Source code on GitHub" title="https://github.com/oteri1337/clarity" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg></a><button type="button" class="p-link" data-shots="uniflows" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></span></div>
           </div>
           <ul class="tech">
-            <li><a href="https://en.wikipedia.org/wiki/CSS" title="https://en.wikipedia.org/wiki/CSS" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-css"/></svg>CSS</a></li>
-            <li><a href="https://git-scm.com/" title="https://git-scm.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-git"/></svg>Git</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/HTML" title="https://en.wikipedia.org/wiki/HTML" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-html"/></svg>HTML</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/JavaScript" title="https://en.wikipedia.org/wiki/JavaScript" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-js"/></svg>JavaScript</a></li>
-            <li><a href="https://mozilla.github.io/pdf.js/" title="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pdf"/></svg>pdf.js</a></li>
+            <li><a href="https://en.wikipedia.org/wiki/CSS" title="CSS" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-css"/></svg><span class="t-name">CSS</span></a></li>
+            <li><a href="https://git-scm.com/" title="Git" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-git"/></svg><span class="t-name">Git</span></a></li>
+            <li><a href="https://en.wikipedia.org/wiki/HTML" title="HTML" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-html"/></svg><span class="t-name">HTML</span></a></li>
+            <li><a href="https://en.wikipedia.org/wiki/JavaScript" title="JavaScript" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-js"/></svg><span class="t-name">JavaScript</span></a></li>
+            <li><a href="https://mozilla.github.io/pdf.js/" title="pdf.js" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pdf"/></svg><span class="t-name">pdf.js</span></a></li>
           </ul>
         </div>
+        <details class="p-more">
+          <summary>Technical details</summary>
         <div class="p-sum">
           <p>Turns PDF bank statements from seven Nigerian banks (GTBank, Kuda, OPay, Moniepoint, ALAT, Chipper Cash and Barter) into one searchable, tagged view of your money, with cash-flow charts. Part of <a href="https://oteri1337.github.io/clarity/">Clarity</a>, my privacy-first web apps: statements never leave the device.</p>
           <p>It runs entirely in the browser, with no backend: no accounts, nothing uploaded and no server to secure or pay for. It's a static site with no framework and no build step, deployed to GitHub Pages by GitHub Actions.</p>
           <p>PDFs draw tables rather than storing them, so instead of trusting the text order, pdf.js pulls out each page's text with its x and y position and the app groups it back into rows and columns, which works reliably across banks. Each bank has its own format, and some change it between years, so there's a small parser for each bank and layout version. The parsers turn rows into transactions, stripping repeated headers, footers and page numbers and validating account numbers.</p>
           <p>Re-importing overlapping statements stays fast: the fingerprints of saved transactions (time, direction and balances) are loaded once and each new row is checked in constant time, so removing duplicates costs O(n + m) instead of comparing every pair. Everything is stored in IndexedDB and localStorage, with a JSON backup to export and restore.</p>
         </div>
+        </details>
 
-        <div class="p-stack">
-        <div class="p-meta p-foot"><a class="p-link" href="https://oteri1337.github.io/clarity/statements.html" aria-label="Live site" title="https://oteri1337.github.io/clarity/statements.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"/></svg></a><a class="p-link" href="https://github.com/oteri1337/clarity" aria-label="Source code on GitHub" title="https://github.com/oteri1337/clarity" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg></a><button type="button" class="p-link" data-shots="uniflows" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></div>
-        </div>
       </div>
       <template id="shots-uniflows">
       <figure class="lb-shot"><img src="assets/uniflows/1-overview.jpg" alt="Uniflows app screenshot. Overview: every bank, every year (amounts hidden)" width="750" height="1622"><figcaption>Overview: every bank, every year (amounts hidden)</figcaption></figure>
@@ -412,25 +420,25 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
           <img src="assets/tyler-logo.png" alt="" width="42" height="42">
           <div>
             <h3 id="typing-h">Tyler</h3>
-            <div class="p-meta"><span>Typing Practice App · 2026</span></div>
+            <div class="p-meta"><span>Typing Practice App · 2026</span><span class="p-links"><a class="p-link" href="https://oteri1337.github.io/clarity/typing.html" aria-label="Live site" title="https://oteri1337.github.io/clarity/typing.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"/></svg></a><a class="p-link" href="https://github.com/oteri1337/clarity" aria-label="Source code on GitHub" title="https://github.com/oteri1337/clarity" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg></a></span></div>
           </div>
           <ul class="tech">
-            <li><a href="https://www.anthropic.com/claude" title="https://www.anthropic.com/claude" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-claude"/></svg>Claude</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/CSS" title="https://en.wikipedia.org/wiki/CSS" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-css"/></svg>CSS</a></li>
-            <li><a href="https://git-scm.com/" title="https://git-scm.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-git"/></svg>Git</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/HTML" title="https://en.wikipedia.org/wiki/HTML" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-html"/></svg>HTML</a></li>
-            <li><a href="https://en.wikipedia.org/wiki/JavaScript" title="https://en.wikipedia.org/wiki/JavaScript" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-js"/></svg>JavaScript</a></li>
+            <li><a href="https://www.anthropic.com/claude" title="Claude" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-claude"/></svg><span class="t-name">Claude</span></a></li>
+            <li><a href="https://en.wikipedia.org/wiki/CSS" title="CSS" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-css"/></svg><span class="t-name">CSS</span></a></li>
+            <li><a href="https://git-scm.com/" title="Git" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-git"/></svg><span class="t-name">Git</span></a></li>
+            <li><a href="https://en.wikipedia.org/wiki/HTML" title="HTML" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-html"/></svg><span class="t-name">HTML</span></a></li>
+            <li><a href="https://en.wikipedia.org/wiki/JavaScript" title="JavaScript" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-js"/></svg><span class="t-name">JavaScript</span></a></li>
           </ul>
         </div>
+        <details class="p-more">
+          <summary>Technical details</summary>
         <div class="p-sum">
           <p>A touch-typing trainer with live speed and accuracy, an on-screen keyboard that shows which finger to use, your own practice text, and a code mode where you type real snippets of HTML, JavaScript, CSS or Rust. The app itself is plain JavaScript, HTML and CSS, and I built it using Claude.</p>
           <p>It runs entirely in the browser, and the keyboard is data: one table of keys, holding each key's position, width and finger, draws the SVG keyboard, drives the finger hints and gives each character's key and whether it needs Shift, so the keyboard and the hints can never disagree. Keystrokes come from physical keyboards and, because on-screen keyboards don't send reliable key events, from a hidden input that catches what phone keyboards type, ignoring input-method composition.</p>
           <p>The typing engine marks each character done, fixed or missed and tracks mistakes per position and per character, so the end screen shows the keys that cost you the most. Speed is timed with <code>performance.now()</code>: words per minute is characters typed ÷ 5 per minute, and in code mode the indentation filled in after Enter, like an editor's auto-indent, doesn't count. Key sounds and music come from Web Audio, and settings and best speeds are saved in localStorage.</p>
         </div>
+        </details>
 
-        <div class="p-stack">
-        <div class="p-meta p-foot"><a class="p-link" href="https://oteri1337.github.io/clarity/typing.html" aria-label="Live site" title="https://oteri1337.github.io/clarity/typing.html" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"/></svg></a><a class="p-link" href="https://github.com/oteri1337/clarity" aria-label="Source code on GitHub" title="https://github.com/oteri1337/clarity" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg></a></div>
-        </div>
       </div>
     </article>
 
