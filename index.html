@@ -117,6 +117,8 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
 .p-more > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .p-sum { margin-top: 12px; }
 .p-sum p + p { margin-top: 10px; }
+/* Keep lines short enough to read comfortably on wide screens. */
+.p-sum p, .edu-text p, .edu-text ul { max-width: 72ch; }
 .p-sum b { font-weight: 600; }
 /* Tech stack as icons; each name shows on hover (title) and is read by screen readers. */
 .tech { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
