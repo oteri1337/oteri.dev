@@ -94,9 +94,10 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
 /* ---------- projects ---------- */
 .project { padding: 0; overflow: hidden; }
 .project + .project { margin-top: 20px; }
-.project .body { padding: 18px 16px 20px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "more"; }
+.project .body { padding: 18px 16px 20px; display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "head" "sum" "foot"; }
 .p-head { grid-area: head; }
-.p-more { grid-area: more; }
+.p-sum { grid-area: sum; }
+.p-foot { grid-area: foot; margin-top: 14px; }
 .p-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .p-head .tech { margin-left: auto; justify-content: flex-end; }
 @media (max-width: 760px) { .p-head .tech { margin-left: 0; width: 100%; justify-content: flex-start; } }
@@ -108,17 +109,10 @@ h2 { text-align: center; text-transform: uppercase; font-size: 24px; font-weight
 .p-link svg { width: 19px; height: 19px; }
 .p-link:hover { transform: translateY(-1px); }
 .p-link + .p-link { margin-left: -4px; }
-/* Technical write-up: a dropdown under each project, closed until clicked. */
-.p-more { margin-top: 16px; padding-top: 12px; border-top: 1px solid var(--line); }
-.p-more > summary { display: inline-flex; align-items: center; gap: 8px; list-style: none; cursor: pointer; user-select: none; -webkit-user-select: none; font-size: 15px; font-weight: 600; color: var(--link); }
-.p-more > summary::-webkit-details-marker { display: none; }
-.p-more > summary::after { content: ""; width: 7px; height: 7px; border-right: 2px solid currentColor; border-bottom: 2px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform .15s ease; }
-.p-more[open] > summary::after { transform: translateY(1px) rotate(-135deg); }
-.p-more > summary:hover { text-decoration: underline; text-underline-offset: 3px; }
 .p-sum { margin-top: 12px; }
 .p-sum p + p { margin-top: 10px; }
 /* Keep lines short enough to read comfortably on wide screens. */
-.p-sum p, .edu-text p, .edu-text ul { max-width: 72ch; }
+.edu-text p, .edu-text ul { max-width: 72ch; }
 .p-sum b { font-weight: 600; }
 /* Tech stack as icons; each name shows on hover (title) and is read by screen readers. */
 .tech { display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
@@ -244,7 +238,7 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
           <img src="assets/traderfx-logo.png" alt="" width="42" height="42">
           <div>
             <h3 id="traderfx-h">TraderFX</h3>
-            <div class="p-meta"><span>Crypto Exchange · 2020</span><span class="p-links"><a class="p-link" href="https://github.com/oteri1337/traderfx" aria-label="Source code on GitHub" title="https://github.com/oteri1337/traderfx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg></a><button type="button" class="p-link" data-shots="traderfx" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></span></div>
+            <div class="p-meta"><span>Crypto Exchange · 2020</span></div>
           </div>
           <ul class="tech">
             <li><a href="https://bitcore.io/" title="bitcore" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-btc"/></svg><span class="t-name">bitcore</span></a></li>
@@ -257,8 +251,6 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
             <li><a href="https://github.com/web3/web3.js" title="web3.js" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-eth"/></svg><span class="t-name">web3.js</span></a></li>
           </ul>
         </div>
-        <details class="p-more">
-          <summary>Technical details</summary>
         <div class="p-sum">
           <p>A crypto exchange where customers bought and sold Bitcoin, Ethereum and USDT for naira, built for TraderFX Limited with me as the only engineer. At its core is a wallet system built in-house rather than on a wallet provider's API: every customer gets real Bitcoin, Ethereum and USDT wallets generated from seed phrases of their own, which they use to receive, send and swap crypto, alongside a naira wallet.</p>
           <p><b>Wallets.</b> At sign-up the server generates fresh BIP39 seed phrases for the customer, one for Bitcoin and Ethereum and a separate one for USDT, and uses bitcore to derive hierarchical deterministic (HD) accounts from them on BIP44-style paths. Each account can produce an unlimited series of addresses from one phrase. The seed phrases are saved on the customer's record but hidden from every API response, and are read only at the moment a withdrawal is signed. Everything else works from each account's extended public key (xpub), with ethereumjs-wallet turning the Ethereum and USDT xpubs into addresses.</p>
@@ -268,7 +260,7 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
           <p><b>Exchange orders.</b> The server works out every price, so it can't be changed from the browser. To buy, the customer enters an amount in naira. The server converts it to dollars at the buy rate set by the admins, then to Bitcoin, Ethereum or USDT at the current market price from CoinGecko. The customer pays by card through Flutterwave, and the order is marked paid only after Flutterwave confirms the payment. To sell, the customer gets a new deposit address made just for that order. It comes from the company's public key, so the server never needs the company's private keys. When the blockchain shows the expected amount at that address, the order is marked paid, and the naira payout uses a rate that depends on the size of the trade. Each order goes from pending to paid to completed: the customer and the admins are emailed when it comes in, and an admin sends the crypto or the naira and closes it.</p>
           <p><b>Architecture.</b> An Express API in Node.js serves the React single-page app and its admin console. Routes are grouped by resource (users, rates, crypto and naira transactions, products and orders), and their controllers validate input and use Sequelize models over a SQL database, with migrations and seeders. Live prices come from CoinGecko, card payments are verified with Flutterwave and Paystack, shop orders can be paid in crypto through CoinPayments, and Nodemailer and Twilio send the email and SMS for verification and alerts.</p>
         </div>
-        </details>
+        <div class="p-foot"><span class="p-links"><a class="p-link" href="https://github.com/oteri1337/traderfx" aria-label="Source code on GitHub" title="https://github.com/oteri1337/traderfx" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg></a><button type="button" class="p-link" data-shots="traderfx" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></span></div>
 
       </div>
       <template id="shots-traderfx">
@@ -295,7 +287,7 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
           <img src="assets/ehub-logo.png" alt="" width="42" height="42">
           <div>
             <h3 id="ehub-h">Ehub</h3>
-            <div class="p-meta"><span>Student Library &amp; Community App · 2020</span><span class="p-links"><button type="button" class="p-link" data-shots="ehub" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></span></div>
+            <div class="p-meta"><span>Student Library &amp; Community App · 2020</span></div>
           </div>
           <ul class="tech">
             <li><a href="https://expo.dev/" title="Expo" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-expo"/></svg><span class="t-name">Expo</span></a></li>
@@ -307,15 +299,13 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
             <li><a href="https://en.wikipedia.org/wiki/SQL" title="SQL" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-sql"/></svg><span class="t-name">SQL</span></a></li>
           </ul>
         </div>
-        <details class="p-more">
-          <summary>Technical details</summary>
         <div class="p-sum">
           <p>A library and community app for university students, built once with React Native and Expo for Android, iOS and the web, and published on the Google Play Store and the Apple App Store. Its centre is a library of e-books and course PDFs that students can download and read offline, so studying doesn't depend on having data or a signal.</p>
           <p><b>Library.</b> Books appear as a grid of covers, sorted into categories. A book's page shows its cover, file size and description, with Read Now to open it in the app and a download button to keep it on the phone. Once downloaded, it opens without a connection, and the size shown up front tells students how much data a download will use.</p>
           <p><b>Community.</b> Alongside the library, the app has four more tabs. Community lists the students with their departments, Home is a news feed of posts with photos and comment counts, Forum holds discussion topics for sharing ideas, and Messages is one-to-one chat.</p>
           <p><b>Backend.</b> The app talks to a Slim REST API in PHP, managed through a React admin panel. Admins upload PDFs with their cover images and file them into groups and parent groups, which become the library's categories. They also post events and forum topics, verify students' IDs, and reach users by email or push notification.</p>
         </div>
-        </details>
+        <div class="p-foot"><span class="p-links"><button type="button" class="p-link" data-shots="ehub" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></span></div>
 
       </div>
       <template id="shots-ehub">
@@ -334,7 +324,7 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
           <img src="assets/washer-logo.png" alt="" width="42" height="42">
           <div>
             <h3 id="washer-h">Washer</h3>
-            <div class="p-meta"><span>Laundry App · 2026</span><span class="p-links"><button type="button" class="p-link" data-shots="washer" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></span></div>
+            <div class="p-meta"><span>Laundry App · 2026</span></div>
           </div>
           <ul class="tech">
             <li><a href="https://laravel.com/docs/eloquent" title="Eloquent" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-eloquent"/></svg><span class="t-name">Eloquent</span></a></li>
@@ -345,15 +335,13 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
             <li><a href="https://en.wikipedia.org/wiki/SQL" title="SQL" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-sql"/></svg><span class="t-name">SQL</span></a></li>
           </ul>
         </div>
-        <details class="p-more">
-          <summary>Technical details</summary>
         <div class="p-sum">
           <p>A two-sided marketplace connecting customers with independent washers and laundry businesses, for on-site washing or pickup and delivery, with payments held in escrow until the customer confirms.</p>
           <p>A React single-page app serves the customer, provider and admin dashboards, and a CMS-driven Twig site serves the public pages. Both talk to a Slim REST API in PHP, where each role's routes sit behind their own sign-in middleware, every request passes a CSRF check, and sign-up, sign-in and password resets are rate-limited. Controllers call domain services for the order flow, pricing, payments, the settlement and wallet ledger, disputes, rewards and notifications, which use Eloquent over a SQL database with Phinx migrations. Paystack and Flutterwave sit behind one payment gateway interface, and a cron job runs every minute under a file lock to re-check pending payments, expire unpaid orders, auto-confirm deliveries and send queued emails.</p>
           <p>A payment can arrive by both redirect and webhook, so processing is idempotent and row-locked, and the amount and currency must match exactly, which means no payment is counted twice. Funds are held until the customer confirms, then split into platform commission and provider earnings. Provider balances are derived from ledger entries rather than kept in a balance column, so they can't drift. Disputes freeze funds, and refunds go back through the gateway that took the payment. When the laundry is weighed, the order is re-priced: overpayments are refunded automatically, and the job waits until any balance due is paid.</p>
           <p>Accepting a job is a single conditional UPDATE, so two providers can never claim the same order. Beyond the CSRF tokens and rate limits, gateway credentials are encrypted with libsodium, money and security events go to an audit log, and a customer's contact details are shown only to the provider who needs them.</p>
         </div>
-        </details>
+        <div class="p-foot"><span class="p-links"><button type="button" class="p-link" data-shots="washer" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></span></div>
 
       </div>
       <template id="shots-washer">
@@ -381,7 +369,7 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
           <img src="assets/clarity-logo.png" alt="" width="42" height="42">
           <div>
             <h3 id="clarity-h">Clarity</h3>
-            <div class="p-meta"><span>Privacy-First Web Apps · 2026</span><span class="p-links"><a class="p-link" href="https://oteri1337.github.io/clarity/" aria-label="Live site" title="https://oteri1337.github.io/clarity/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"/></svg></a><a class="p-link" href="https://github.com/oteri1337/clarity" aria-label="Source code on GitHub" title="https://github.com/oteri1337/clarity" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg></a><button type="button" class="p-link" data-shots="clarity" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></span></div>
+            <div class="p-meta"><span>Privacy-First Web Apps · 2026</span></div>
           </div>
           <ul class="tech">
             <li><a href="https://www.anthropic.com/claude" title="Claude" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-claude"/></svg><span class="t-name">Claude</span></a></li>
@@ -392,8 +380,6 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
             <li><a href="https://mozilla.github.io/pdf.js/" title="pdf.js" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-pdf"/></svg><span class="t-name">pdf.js</span></a></li>
           </ul>
         </div>
-        <details class="p-more">
-          <summary>Technical details</summary>
         <div class="p-sum">
           <p>Clarity is my collection of privacy-first web apps, with no backend, no signups and no tracking, so I can't see anyone's data. There are six: <b>Tyler</b> for typing practice, <b>Verses</b> for Bible verses, <b>Nairaflows</b> for bank statements, <b>Contacts</b> for the people you know, <b>Wendy</b> for what you watch and <b>Billy</b> for bills. I build them with Claude.</p>
           <p>Each app is a single static page of plain JavaScript, HTML and CSS, with no framework and no build step, deployed to GitHub Pages by GitHub Actions. What you save stays in your browser, in localStorage or IndexedDB, and the apps that hold records export a backup file you can restore on another device.</p>
@@ -403,7 +389,7 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
           <p><b>Contacts</b> imports a Google Contacts CSV, lets you mark which of your own numbers each contact has, flags duplicates that share a number, an email or a name, and exports a vCard for iPhone, iCloud and Mac Contacts or a CSV for Google.</p>
           <p><b>Wendy</b> keeps three lists, Series, Movies and Animated, on a board of Loved, Watching and Queued columns, and a tap marks a title watched, or loved enough to rewatch. <b>Billy</b> tracks bills, split into transfers and subscriptions, with the total, what's left to pay, sorting by name, length, status or price, and how far through the year you are.</p>
         </div>
-        </details>
+        <div class="p-foot"><span class="p-links"><a class="p-link" href="https://oteri1337.github.io/clarity/" aria-label="Live site" title="https://oteri1337.github.io/clarity/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"/></svg></a><a class="p-link" href="https://github.com/oteri1337/clarity" aria-label="Source code on GitHub" title="https://github.com/oteri1337/clarity" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-github"/></svg></a><button type="button" class="p-link" data-shots="clarity" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></span></div>
 
       </div>
       <template id="shots-clarity">
@@ -429,7 +415,7 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
           <img src="assets/fupreblog-logo.png" alt="" width="42" height="42">
           <div>
             <h3 id="fupreblog-h">Fupreblog</h3>
-            <div class="p-meta"><span>Student Blog · 2016</span><span class="p-links"><a class="p-link" href="https://fupreblog.blogspot.com/" aria-label="Live site" title="https://fupreblog.blogspot.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"/></svg></a><button type="button" class="p-link" data-shots="fupreblog" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></span></div>
+            <div class="p-meta"><span>Student Blog · 2016</span></div>
           </div>
           <ul class="tech">
             <li><a href="https://www.blogger.com/" title="Blogger" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-blogger"/></svg><span class="t-name">Blogger</span></a></li>
@@ -439,13 +425,11 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
             <li><a href="https://en.wikipedia.org/wiki/JavaScript" title="JavaScript" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-js"/></svg><span class="t-name">JavaScript</span></a></li>
           </ul>
         </div>
-        <details class="p-more">
-          <summary>Technical details</summary>
         <div class="p-sum">
           <p>A blog for students of the Federal University of Petroleum Resources (FUPRE), written by students, which I founded in 2016 and ran throughout my four years at the university. More than 50 posts cover admissions (cut-off marks, requirements, courses offered, fees and post-UTME screening), departmental syllabuses, GPA and carryover GPA guides, and campus news, photos and videos.</p>
           <p>It runs on Blogger, and it's the project through which I taught myself HTML, CSS, JavaScript and SEO. It was monetised with Google AdSense.</p>
         </div>
-        </details>
+        <div class="p-foot"><span class="p-links"><a class="p-link" href="https://fupreblog.blogspot.com/" aria-label="Live site" title="https://fupreblog.blogspot.com/" target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-globe"/></svg></a><button type="button" class="p-link" data-shots="fupreblog" aria-label="Screenshots" title="Screenshots"><svg aria-hidden="true"><use href="#i-images"/></svg></button></span></div>
 
       </div>
       <template id="shots-fupreblog">
