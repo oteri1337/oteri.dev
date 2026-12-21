@@ -164,7 +164,10 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
 .p-sum code { font-family: var(--mono); font-size: .88em; }
 
 /* ---------- education ---------- */
-.edu, .about { padding: 18px 16px 20px; }
+.edu { padding: 18px 16px 20px; }
+/* About: plain text under the header, no heading or card. */
+.about { margin-top: 40px; }
+.about p + p { margin-top: 10px; }
 .edu-text { margin-top: 14px; }
 .edu-text p + p, .edu-text ul + p { margin-top: 10px; }
 .edu-text ul { margin: 6px 0 0; padding-left: 20px; }
@@ -228,18 +231,15 @@ html:has(dialog.lightbox[open]) { overflow: hidden; }
     </ul>
   </header>
 
-  <section aria-labelledby="about-h">
-    <h2 id="about-h">About</h2>
-    <article class="card about">
-      <p>My journey into software development started in 2016 while studying Physics at the Federal University of Petroleum Resources (FUPRE). I founded Fupreblog, a blog for fellow students, using Blogger. To improve it, I taught myself HTML, CSS, JavaScript, and SEO, eventually monetizing it through Google AdSense.</p>
-      <p>Since 2019, I have worked as a freelance software engineer, usually the sole developer for each client. This has given me experience across the software development lifecycle, from engineering and deployment to security, maintenance, and technical support. Working independently also means taking responsibility for resolving urgent production issues, often under pressure.</p>
-      <p>I build full-stack web and mobile applications using React, React Native, Node.js, and PHP. My experience began with CRUD applications backed by SQL databases and expanded to include scheduled tasks with cron, real-time communication using Server-Sent Events and WebSockets, and applications composed of multiple services.</p>
-      <p>I've worked with deployment and infrastructure tools such as Bash, Git, Docker, Podman, and Caddy. I've deployed applications to platforms including cPanel, Heroku, Render, and Dokploy, as well as configured and maintained Linux servers from scratch. I'm comfortable with both graphical interfaces and command-line tools.</p>
-      <p>Security has become an important part of how I approach software engineering. Applications I've built have experienced cyberattacks, which has given me practical experience identifying suspicious activity and improving their resilience. I've implemented logging, monitoring, and alerting systems to detect unusual behaviour and potential attacks early. I also apply security principles such as least privilege and continuously look for vulnerabilities and opportunities to strengthen the applications I maintain.</p>
-      <p>In January 2026, I committed to spending a few hours every day strengthening my engineering fundamentals, starting with consistent practice of data structures and algorithms on LeetCode. I've since solved over 290 problems.</p>
-      <p>In 2027, I plan to broaden and deepen my knowledge by studying Kotlin, Swift, system design, analog and digital electronics, and computer architecture. I'm particularly interested in understanding how software interacts with hardware, from instruction execution and memory management to the roles of CPUs, RAM, and GPUs.</p>
-      <p>I'm looking forward to bringing my independent development experience to a team, contributing, learning from other engineers, and tackling challenging problems together.</p>
-    </article>
+  <section class="about" aria-label="About">
+    <p>My journey into software development started in 2016 while studying Physics at the Federal University of Petroleum Resources (FUPRE). I founded Fupreblog, a blog for fellow students, using Blogger. To improve it, I taught myself HTML, CSS, JavaScript, and SEO, eventually monetizing it through Google AdSense.</p>
+    <p>Since 2019, I have worked as a freelance software engineer, usually the sole developer for each client. This has given me experience across the software development lifecycle, from engineering and deployment to security, maintenance, and technical support. Working independently also means taking responsibility for resolving urgent production issues, often under pressure.</p>
+    <p>I build full-stack web and mobile applications using React, React Native, Node.js, and PHP. My experience began with CRUD applications backed by SQL databases and expanded to include scheduled tasks with cron, real-time communication using Server-Sent Events and WebSockets, and applications composed of multiple services.</p>
+    <p>I've worked with deployment and infrastructure tools such as Bash, Git, Docker, Podman, and Caddy. I've deployed applications to platforms including cPanel, Heroku, Render, and Dokploy, as well as configured and maintained Linux servers from scratch. I'm comfortable with both graphical interfaces and command-line tools.</p>
+    <p>Security has become an important part of how I approach software engineering. Applications I've built have experienced cyberattacks, which has given me practical experience identifying suspicious activity and improving their resilience. I've implemented logging, monitoring, and alerting systems to detect unusual behaviour and potential attacks early. I also apply security principles such as least privilege and continuously look for vulnerabilities and opportunities to strengthen the applications I maintain.</p>
+    <p>In January 2026, I committed to spending a few hours every day strengthening my engineering fundamentals, starting with consistent practice of data structures and algorithms on LeetCode. I've since solved over 290 problems.</p>
+    <p>In 2027, I plan to broaden and deepen my knowledge by studying Kotlin, Swift, system design, analog and digital electronics, and computer architecture. I'm particularly interested in understanding how software interacts with hardware, from instruction execution and memory management to the roles of CPUs, RAM, and GPUs.</p>
+    <p>I'm looking forward to bringing my independent development experience to a team, contributing, learning from other engineers, and tackling challenging problems together.</p>
   </section>
 
   <section aria-labelledby="projects-h">
